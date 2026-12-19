@@ -6,8 +6,6 @@ import { THEME_TOGGLE } from "@/app/ecommerce/theme";
 // /#faq everywhere else. The light/dark toggle only shows on the homepage.
 
 export const BOOK = "https://booknow.acquirely.in/#/FRCNA";
-// Blog and calculators only exist on the main site.
-export const MAIN = "https://acquirely.in";
 const IMG = "/ecommerce/img";
 const ext = `target="_blank" rel="noopener"`;
 const icon = (path: string, stroke: string) =>
@@ -17,7 +15,7 @@ const navItem = (href: string, o: boolean, ic: string, title: string, sub: strin
 const CHEVRON = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
 const BURGER = `<span class="hm-burger" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></span>`;
 
-// toggle: show the light/dark switch (homepage and blog; other pages using the shared chrome are light-only).
+// toggle: show the light/dark switch (homepage and portfolio; other pages using the shared chrome are light-only).
 // bookAttrs: the "Book a Call" button's link attributes (the homepage passes its own CTA).
 export function siteNav(home: boolean, toggle = home, bookAttrs = `href="${BOOK}" target="_blank" rel="noopener nofollow"`) {
   const s = home ? "#" : "/#";
@@ -27,6 +25,7 @@ export function siteNav(home: boolean, toggle = home, bookAttrs = `href="${BOOK}
     <a class="logo" href="/" aria-label="Acquirely home"><img src="${IMG}/01-acquirely-the-science-behind-scale.png" alt="Acquirely — The Science Behind Scale"></a>
     <nav class="nav-links" aria-label="${home ? "Page sections" : "Main"}">
       <a href="${s}results">Case Studies</a>
+      <a href="/creatives">Portfolio</a>
       <details class="hm-dd">
         <summary><span class="hm-dd-lbl">Services ${CHEVRON}</span>${BURGER}</summary>
         <div class="hm-dd-menu">
@@ -36,23 +35,22 @@ export function siteNav(home: boolean, toggle = home, bookAttrs = `href="${BOOK}
           <a class="hm-dd-all" href="${s}services">See everything we do →</a>
           <div class="hm-dd-mob">
             <a href="${s}results">Case Studies</a>
-            <a href="${MAIN}/blog">Blog</a>
+            <a href="/creatives">Portfolio</a>
             <a href="${s}faq">FAQ</a>
           </div>
           <div class="hm-dd-mob">
             <p class="hm-dd-h">Tools</p>
-            <a href="${MAIN}/ecommerce-calculator">Ecommerce Calculator</a>
-            <a href="${MAIN}/roi-calculator">ROI Calculator</a>
+            <a href="/ecommerce-calculator">Ecommerce Calculator</a>
+            <a href="/roi-calculator">ROI Calculator</a>
           </div>
         </div>
       </details>
-      <a href="${MAIN}/blog">Blog</a>
       <details class="hm-dd hm-tools-dd">
         <summary><span class="hm-dd-lbl">Tools ${CHEVRON}</span>${BURGER}</summary>
         <div class="hm-dd-menu">
           <p class="hm-dd-h">Calculators</p>
-          ${navItem(`${MAIN}/ecommerce-calculator`, false, '<path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/>', "Ecommerce Calculator", "Profit, ROAS and break-even for dropshipping")}
-          ${navItem(`${MAIN}/roi-calculator`, true, '<circle cx="12" cy="12" r="9"/><path d="M16 8h-5a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H8"/><path d="M12 6v2m0 8v2"/>', "ROI Calculator", "Lead generation costs, profit and ROI")}
+          ${navItem(`/ecommerce-calculator`, false, '<path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/>', "Ecommerce Calculator", "Profit, ROAS and break-even for dropshipping")}
+          ${navItem(`/roi-calculator`, true, '<circle cx="12" cy="12" r="9"/><path d="M16 8h-5a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H8"/><path d="M12 6v2m0 8v2"/>', "ROI Calculator", "Lead generation costs, profit and ROI")}
           <a class="hm-dd-all" href="${s}tools">See all tools ${home ? "↓" : "→"}</a>
         </div>
       </details>
@@ -73,7 +71,7 @@ export function siteFooter() {
         <p style="margin-top:10px;max-width:32ch">Your full-funnel growth team for D2C and lead-gen brands. Judged on revenue.</p>
       </div>
       <div><p class="fh">Services</p><ul><li><a href="/ecommerce">Ecommerce Growth</a></li><li><a href="/lead-gen">Lead generation</a></li></ul></div>
-      <div><p class="fh">Pages</p><ul><li><a href="/aboutus">About us</a></li><li><a href="/privacy-policy">Privacy policy</a></li><li><a href="/term-and-services">Terms and conditions</a></li></ul></div>
+      <div><p class="fh">Pages</p><ul><li><a href="/aboutus">About us</a></li><li><a href="/creatives">Creative portfolio</a></li><li><a href="/privacy-policy">Privacy policy</a></li><li><a href="/term-and-services">Terms and conditions</a></li></ul></div>
       <div><p class="fh">Contact</p><ul><li><a href="tel:+12368779035">+1 236 877 9035</a></li><li>Vancouver, Canada</li></ul></div>
     </div>
     <div class="fine">

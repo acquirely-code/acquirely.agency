@@ -1,5 +1,6 @@
 import { withImgDims } from "@/lib/img-dims";
-import { BOOK, MAIN, siteNav, siteFooter } from "@/components/site-chrome/markup";
+import { BOOK, siteNav, siteFooter } from "@/components/site-chrome/markup";
+import { HOME_CREATIVES, byId, wistiaEmbed, type Creative } from "@/lib/creatives";
 // Page markup for the homepage, rendered by HomeLanding: a copy of the acquirely.in homepage.
 // Booking CTAs go to this site's booking page.
 const CTA = `href="${BOOK}" target="_blank" rel="noopener nofollow"`;
@@ -76,6 +77,32 @@ const svcCard = (path: string, o: boolean, title: string, intro: string, items: 
         <p>${intro}</p>
         <ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>
       </div>`;
+
+// ============ CREATIVE GALLERY ============
+// The carousel shows HOME_CREATIVES from lib/creatives.ts (all creatives live on /creatives); the middle one starts centred.
+// An image that is not 9:16 shows whole on a blurred fill instead of being cropped. A creative without src/wistia
+// would show as a placeholder tile.
+const creatives = HOME_CREATIVES.map(byId);
+const PLAY = `<span class="cr-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg></span>`;
+const SLOT_ICON = {
+  video: '<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15l-5-5L5 21"/>',
+};
+
+const creativeTile = (c: Creative, i: number) => {
+  const fit = c.kind === "image" && (c.ratio ?? 0.5625) > 0.6;
+  const offset = i - (creatives.length - 1) / 2; // e.g. -4 … 4 for 9 tiles: drives the curve in home.css
+  const label = `<figcaption><b>${c.format}</b>${c.brand ? `<span>${c.brand}</span>` : ""}</figcaption>`;
+  const body =
+    c.kind === "video" && c.wistia
+      ? `<div class="vid" data-video="${wistiaEmbed(c.wistia)}"><button class="vid-screen cr-media" type="button" aria-label="Play: ${c.alt ?? c.format}" style="background-image:url('${c.poster ?? `https://fast.wistia.com/embed/medias/${c.wistia}/swatch`}')">${PLAY}</button></div>`
+      : c.kind === "image" && c.src
+      ? fit
+        ? `<div class="cr-fit" style="background-image:url('${c.src}')"><img class="cr-media" src="${c.src}" alt="${c.alt ?? c.format}" width="900" height="900" loading="lazy" decoding="async"></div>`
+        : `<img class="cr-media" src="${c.src}" alt="${c.alt ?? c.format}" width="720" height="1280" loading="lazy" decoding="async">`
+      : `<div class="cr-slot"><span class="cr-slot-ic">${icon(SLOT_ICON[c.kind], "currentColor")}</span><span>${c.kind === "video" ? "Video" : "Creative"} coming soon</span></div>`;
+  return `<figure class="cr-tile${c.src || c.wistia ? "" : " is-empty"}" style="--o:${offset};--a:${Math.abs(offset)}">${body}${label}</figure>`;
+};
 
 const wins: [string, string, string, string][] = [
   ["22-meta-ads-app-kenzai-puzzles-prospecting.jpg", "Meta Ads app: Kenzai Puzzles prospecting campaign with 954 website purchases", "TacTow · formerly Kenzai Puzzles", "954 purchases from one prospecting campaign."],
@@ -323,6 +350,35 @@ ${siteNav(true, true, CTA)}
   </div>
 </section>
 
+<!-- ============ CREATIVE GALLERY ============ -->
+<section class="band white cr" id="creatives" aria-labelledby="cr-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Behind the ads</span>
+      <h2 id="cr-h">The creatives that <span class="grad">move the numbers</span></h2>
+      <p>A fresh Pack every week for every brand: UGC, statics, carousels and founder-led video. Each one is built to test a new idea, not to rework the last one.</p>
+      <a class="cr-more" href="/creatives">See all our creatives <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="cr-stage reveal" tabindex="0" aria-label="Ad creatives, scroll sideways to see more">
+    <div class="cr-track">
+      ${creatives.map(creativeTile).join("")}
+    </div>
+  </div>
+  <div class="cr-nav">
+    <button type="button" class="cr-prev" aria-label="Previous creative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+    <button type="button" class="cr-next" aria-label="Next creative">${ARROW}</button>
+  </div>
+  <div class="wrap">
+    <ol class="cr-steps">
+      <li><span>#01</span>Competitor research</li>
+      <li><span>#02</span>Net-new concepts</li>
+      <li><span>#03</span>Winner iterations</li>
+      <li><span>#04</span>Weekly testing</li>
+    </ol>
+  </div>
+</section>
+
 <!-- ============ INDUSTRIES ============ -->
 <section class="band white" id="industries">
   <div class="wrap">
@@ -485,14 +541,14 @@ ${siteNav(true, true, CTA)}
       <p>Estimate ecommerce profitability or see the return on your lead-generation spend.</p>
     </div>
     <div class="hm-tools">
-      <a class="card hm-tool reveal" href="${MAIN}/ecommerce-calculator">
+      <a class="card hm-tool reveal" href="/ecommerce-calculator">
         <span class="ic">${icon('<path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/>')}</span>
         <span class="chip">D2C · Dropshipping</span>
         <h3>Dropshipping &amp; ecommerce calculator</h3>
         <p>Calculate profit, margins, ROAS, RTO costs and break-even CPA for COD and prepaid orders.</p>
         <span class="hm-tool-link">Open ecommerce calculator ${ARROW}</span>
       </a>
-      <a class="card hm-tool reveal" href="${MAIN}/roi-calculator">
+      <a class="card hm-tool reveal" href="/roi-calculator">
         <span class="ic o">${icon('<circle cx="12" cy="12" r="9"/><path d="M16 8h-5a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H8"/><path d="M12 6v2m0 8v2"/>', "#F37513")}</span>
         <span class="chip">Lead generation · Business ROI</span>
         <h3>ROI calculator</h3>
