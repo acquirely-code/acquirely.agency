@@ -23,9 +23,24 @@ const nextConfig = {
     ],
   },
 
-  // Static med spa landing page lives in public/medspa/index.html
-  async rewrites() {
-    return [{ source: "/medspa", destination: "/medspa/index.html" }];
+  // Only the landing page (/), /thank-you and /privacy-policy are public.
+  // Every other page is hidden: its code is still here, but visitors go to the homepage.
+  // To bring a page back, take it off this list and add it to app/sitemap.ts. For /medspa, also move
+  // hidden-pages/medspa back to public/ and rewrite /medspa to /medspa/index.html.
+  async redirects() {
+    return [
+      "/aboutus",
+      "/applynow",
+      "/creatives",
+      "/ecommerce",
+      "/ecommerce-calculator",
+      "/lead-gen",
+      "/medspa",
+      "/medspa/index.html",
+      "/online-schools",
+      "/roi-calculator",
+      "/term-and-services",
+    ].map((source) => ({ source, destination: "/", permanent: false }));
   },
 
   async headers() {

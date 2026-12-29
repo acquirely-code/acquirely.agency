@@ -424,7 +424,7 @@ export default function OnlineSchoolsLanding() {
             <h2>The people on your call run your account</h2>
             <div className="people">
               <div className="person">
-                <img src={`${IMG}/mausam-arora.webp`} alt="Mausam Arora" width={600} height={600} loading="lazy" decoding="async" />
+                <img src={`${IMG}/mausam-arora.webp`} alt="Mausam Arora" width={400} height={400} loading="lazy" decoding="async" />
                 <div>
                   <h3>Mausam Arora</h3>
                   <p className="role">Co-founder, Growth Strategist</p>

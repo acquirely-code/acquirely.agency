@@ -1,14 +1,16 @@
 // The full case studies behind "Read more". Copy, numbers and images come from the client PDFs
-// (Right Source Aviation, IP Study Hub, Agastya). Don't add claims that aren't in them.
+// (Right Source Aviation, Propel, IP Study Hub, Agastya). Don't add claims that aren't in them.
 
 export type Img = { src: string; alt: string; width: number; height: number; title?: string; caption?: string };
-export type ChartData = { title: string; bars: [string, number][]; peak: number; note?: string };
+export type ChartData = { title: string; bars: [string, number][]; peak: number | number[]; note?: string };
 
 export type Block =
   | { type: "text"; items: [string, string[]][] }
   | { type: "chart"; chart: ChartData }
   | { type: "shots"; heading?: string; intro?: string; shots: Img[]; note?: string }
-  | { type: "photos"; heading?: string; intro?: string; columns: 2 | 3 | 4; photos: Img[]; note?: string }
+  | { type: "photos"; heading?: string; intro?: string; columns: 1 | 2 | 3 | 4; photos: Img[]; note?: string }
+  | { type: "stats"; heading: string; stats: [string, string][] }
+  | { type: "quotes"; heading: string; quotes: [string, string, string][] } // quote, name, role
   | { type: "callout"; title: string; text?: string };
 
 export type Full = { title?: string; stats: [string, string][]; blocks: Block[] };
@@ -54,6 +56,85 @@ export const RSA: Full = {
       note: "Source: Meta Ads Manager. Spend appears in Indian rupees. The two periods have different budgets and campaign mixes, so their totals cannot establish the change in qualification rate.",
     },
     { type: "callout", title: "What would your admissions team find?", text: "Take your last 100 inquiries. How many families needed a grade you offer, could cover tuition and wanted to start this term? Divide the ad spend that generated those inquiries by the number of families who qualified. That's your cost per qualified inquiry." },
+  ],
+};
+
+export const PROPEL: Full = {
+  title: "They had no sales team. So we brought school leaders to them.",
+  stats: [
+    ["125+", "paid registrations in 2 months"],
+    ["$26", "in ad spend per paid registration, on a $215 ticket"],
+    ["$3.2K", "total ad spend"],
+    ["$215K+", "in first-year business for Propel"],
+  ],
+  blocks: [
+    {
+      type: "photos",
+      columns: 3,
+      photos: [
+        { src: "case-propel-room", width: 1456, height: 819, caption: "Immersion 2024, a paid conference on project-based learning. Wyndham Garden, Sonipat, Delhi NCR.", alt: "A full conference hall at Immersion 2024, with school leaders seated at round tables" },
+        { src: "case-propel-vishnu-kant", width: 960, height: 564, caption: "Vishnu Kant, founder of Propel Curriculum, at Immersion 2024.", alt: "Vishnu Kant speaking into a microphone" },
+        { src: "case-propel-paul-main", width: 1000, height: 819, caption: "A session with Paul Main, founder of Structural Learning, UK.", alt: "Paul Main leading a session" },
+      ],
+    },
+    { type: "text", items: [
+      ["The leads weren't the problem", [
+        "In 2024, Propel Curriculum wanted leads. They were a team of seven in Delhi doing deep work in project-based learning, but only a few local schools used it. They wanted to go beyond Delhi.",
+        "We asked who would follow up with the leads. There was no sales team.",
+        "So we suggested something else: bring school leaders to one place, and let them experience the work for themselves.",
+      ]],
+      ["Then came the crazy part", [
+        "In India, publishers usually sponsor these conferences. We told Propel to charge for theirs, and committed to bringing 100 school leaders.",
+        "Vishnu Kant, the founder, said yes.",
+        "For two months, our ads made the case for project-based learning, and for why a school leader should be in that room.",
+      ]],
+    ] },
+    { type: "callout", title: "From November 29 to December 1, 2024, the room was full.", text: "Propel didn't have to chase those schools. They had already spent three days with its founder and its work. In the first year, that turned into more than $215K in business." },
+    { type: "text", items: [
+      ["What made it hard", [
+        "A team of seven, with no salespeople.",
+        "A paid ticket, in a market used to sponsored events.",
+        "Three days and two nights away from school.",
+      ]],
+      ["Quiet for four weeks. Then the room filled.", [
+        "Only 14 people registered in the first four weeks. In the last four, 114 did. Most of the room was filled in November, right before the event.",
+      ]],
+    ] },
+    { type: "chart", chart: {
+      title: "New registrations, by week starting",
+      bars: [["Oct 10", 7], ["Oct 17", 3], ["Oct 24", 1], ["Oct 31", 3], ["Nov 7", 47], ["Nov 14", 16], ["Nov 21", 46], ["Nov 28", 5]],
+      peak: [4, 5, 6, 7],
+      note: "Immersion 2024 registration form: 128 entries, October 10 to November 29, 2024.",
+    } },
+    { type: "callout", title: "The world's largest school came in a group", text: "City Montessori School in Lucknow is the world's largest by enrollment. Between November 9 and 12, 27 of its educators registered. The school went on to adopt Propel's curriculum." },
+    { type: "stats", heading: "Who registered", stats: [
+      ["77%", "had more than 10 years of experience in education"],
+      ["2 in 3", "held leadership or coordinator roles"],
+      ["10+ states", "across India, plus a group from Nepal"],
+    ] },
+    {
+      type: "photos",
+      heading: "We sold the room, not the books",
+      intro: "The campaign gave school leaders three reasons to come: what project-based learning could do for their school, who they would learn from, and who else would be there.",
+      columns: 4,
+      photos: [
+        { src: "case-propel-creative-speakers", width: 640, height: 640, alt: "Immersion 2024 creative: Transform your school through PBL, with five speakers" },
+        { src: "case-propel-creative-micki-evans", width: 640, height: 640, alt: "Immersion 2024 creative introducing speaker Micki Evans" },
+        { src: "case-propel-creative-principals", width: 640, height: 640, alt: "Immersion 2024 creative: Attention school principals" },
+        { src: "case-propel-creative-dates", width: 640, height: 640, alt: "Immersion 2024 creative with the dates and venue" },
+      ],
+      note: "Campaign creatives, 2024.",
+    },
+    {
+      type: "photos",
+      columns: 1,
+      photos: [{ src: "case-propel-group", width: 1456, height: 640, caption: "Participants with Vishnu Kant and speaker Micki Evans at Immersion 2024.", alt: "Group photo of Immersion 2024 participants holding paper pinwheels" }],
+    },
+    { type: "quotes", heading: "What they took back", quotes: [
+      ["I returned feeling inspired, empowered, and equipped to drive meaningful change.", "Richa Ahuja", "Headmistress"],
+      ["Despite our decade-long experience with PBL, I gained fresh ideas, innovative strategies and new approaches.", "Nisha Khera", "School Leader"],
+    ] },
+    { type: "callout", title: "Propel asked for leads. What they needed was a room full of the right people.", text: "About ₹3L in ad spend and ₹2Cr+ in first-year business, converted at ₹93 to the dollar. Event images: Propel's Immersion 2024 highlights video. Quotes: Propel's Immersion website." },
   ],
 };
 

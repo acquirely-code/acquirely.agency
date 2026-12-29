@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { AGASTYA, AGASTYA_LEADS, IP_STUDY, RSA, type Block, type ChartData, type Full, type Img } from "./caseFull";
+import { AGASTYA, AGASTYA_LEADS, IP_STUDY, PROPEL, RSA, type Block, type ChartData, type Full, type Img } from "./caseFull";
 import { BOOKING_URL, IMG } from "./shared";
 
 function Bars({ title, rows }: { title: string; rows: [string, string, number][] }) {
@@ -27,7 +27,7 @@ function Chart({ title, bars, peak, note }: ChartData) {
       <p>{title}</p>
       <div className="chart-cols" data-few={bars.length < 6}>
         {bars.map(([label, n], i) => (
-          <div key={label} data-peak={i === peak}>
+          <div key={label} data-peak={[peak].flat().includes(i)}>
             <b>{n.toLocaleString("en-US")}</b>
             <i aria-hidden="true" style={{ height: `${(n / max) * 170}px` }} />
             <span>{label}</span>
@@ -73,9 +73,6 @@ function PropelVideo() {
   );
 }
 
-// The rest of a shorter story, also opened with "Read more".
-type Rest = { lead: string; before: string[]; turn: string; after: string[] };
-
 type Case = {
   tab: [string, string];
   kind: string;
@@ -83,9 +80,7 @@ type Case = {
   stat: [string, string];
   visual: ReactNode;
   story: string[];
-  // What "Read more" opens: the client PDF, or the rest of the story.
-  full?: Full;
-  rest?: Rest;
+  full: Full; // the client PDF, opened with "Read more"
 };
 
 const CASES: Case[] = [
@@ -119,19 +114,7 @@ const CASES: Case[] = [
       "They didn't have a sales team.",
       "So we suggested something else. Bring school principals to Delhi and let them experience the work for themselves.",
     ],
-    rest: {
-      lead: "Then came the crazy part.",
-      before: [
-        "In India, publishers usually sponsor these conferences. We told Propel to charge for theirs. And we committed to bringing 100 school leaders.",
-        "Vishnu, the founder, said yes.",
-        "For two months, our ads made the case for project-based learning and why a principal should be in that room.",
-      ],
-      turn: "We promised 100. More than 125 paid to come.",
-      after: [
-        "One of the schools that went on to adopt their curriculum was City Montessori School in Lucknow, the world's largest by enrollment.",
-        "The conference went on to generate over ₹2 crore in business in the first year alone.",
-      ],
-    },
+    full: PROPEL,
   },
   {
     tab: ["84 paid leaders", "Agastya Foundation"],
@@ -170,6 +153,16 @@ function Picture({ src, alt, width, height }: Img) {
   return <img src={`${IMG}/${src}.webp`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />;
 }
 
+function Stats({ stats }: { stats: [string, string][] }) {
+  return (
+    <div className="full-stats" data-four={stats.length === 4}>
+      {stats.map(([n, label]) => (
+        <div key={label}><b>{n}</b>{label}</div>
+      ))}
+    </div>
+  );
+}
+
 function FullBlock({ block }: { block: Block }) {
   switch (block.type) {
     case "text":
@@ -185,6 +178,27 @@ function FullBlock({ block }: { block: Block }) {
       );
     case "chart":
       return <Chart {...block.chart} />;
+    case "stats":
+      return (
+        <div className="full-shots">
+          <h4>{block.heading}</h4>
+          <Stats stats={block.stats} />
+        </div>
+      );
+    case "quotes":
+      return (
+        <div className="full-shots">
+          <h4>{block.heading}</h4>
+          <div className="full-quotes">
+            {block.quotes.map(([quote, name, role]) => (
+              <figure key={name}>
+                <blockquote>“{quote}”</blockquote>
+                <figcaption><b>{name}</b>, {role}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      );
     case "callout":
       return (
         <section className="full-ask">
@@ -231,28 +245,9 @@ function FullCase({ full }: { full: Full }) {
   return (
     <>
       {full.title && <h3>{full.title}</h3>}
-      <div className="full-stats" data-four={full.stats.length === 4}>
-        {full.stats.map(([n, label]) => (
-          <div key={label}><b>{n}</b>{label}</div>
-        ))}
-      </div>
+      <Stats stats={full.stats} />
       {full.blocks.map((b, i) => <FullBlock key={i} block={b} />)}
     </>
-  );
-}
-
-function RestOfStory({ rest }: { rest: Rest }) {
-  return (
-    <div className="rest">
-      <section>
-        <h3>{rest.lead}</h3>
-        {rest.before.map((p) => <p key={p}>{p}</p>)}
-      </section>
-      <section className="rest-turn">
-        <h3>{rest.turn}</h3>
-        {rest.after.map((p) => <p key={p}>{p}</p>)}
-      </section>
-    </div>
   );
 }
 
@@ -286,20 +281,15 @@ export default function CaseStudies() {
               <h3>{c.title}</h3>
               {c.story.map((p) => <p key={p}>{p}</p>)}
               <div className="case-links">
-                {(c.full || c.rest) && (
-                  <button type="button" className="more-btn" aria-expanded={more === i} aria-controls={`case-full-${i}`} onClick={() => setMore(more === i ? null : i)}>
-                    {more === i ? "Read less" : "Read more"}
-                  </button>
-                )}
+                <button type="button" className="more-btn" aria-expanded={more === i} aria-controls={`case-full-${i}`} onClick={() => setMore(more === i ? null : i)}>
+                  {more === i ? "Read less" : "Read more"}
+                </button>
                 <a className="textlink" href={BOOKING_URL}>Book your free audit</a>
               </div>
             </div>
-            {(c.full || c.rest) && (
-              <div id={`case-full-${i}`} className="case-full" data-open={more === i}>
-                {c.full && <FullCase full={c.full} />}
-                {c.rest && <RestOfStory rest={c.rest} />}
-              </div>
-            )}
+            <div id={`case-full-${i}`} className="case-full" data-open={more === i}>
+              <FullCase full={c.full} />
+            </div>
           </article>
         ))}
       </div>
