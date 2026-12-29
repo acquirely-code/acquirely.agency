@@ -5,15 +5,17 @@ export type Img = { src: string; alt: string; width: number; height: number; tit
 export type ChartData = { title: string; bars: [string, number][]; peak: number | number[]; note?: string };
 
 export type Block =
-  | { type: "text"; items: [string, string[]][] }
+  | { type: "text"; heading?: string; columns?: 1 | 3; items: [string, string[]][] }
+  | { type: "split"; photo?: Img; heading: string; text?: string[]; list?: [string, string][] }
+  | { type: "dots"; heading: string; groups: [string, number, string][]; note: string } // title, filled of 100, text
   | { type: "chart"; chart: ChartData }
   | { type: "shots"; heading?: string; intro?: string; shots: Img[]; note?: string }
-  | { type: "photos"; heading?: string; intro?: string; columns: 1 | 2 | 3 | 4; photos: Img[]; note?: string }
+  | { type: "photos"; heading?: string; intro?: string; columns: 1 | 2 | 3 | "3-equal" | 4; photos: Img[]; note?: string }
   | { type: "stats"; heading: string; stats: [string, string][] }
   | { type: "quotes"; heading: string; quotes: [string, string, string][] } // quote, name, role
   | { type: "callout"; title: string; text?: string };
 
-export type Full = { title?: string; stats: [string, string][]; blocks: Block[] };
+export type Full = { title?: string; stats: [string, string][]; intro?: string; blocks: Block[] };
 
 export const AGASTYA_LEADS: ChartData = {
   title: "Leads by month",
@@ -22,40 +24,75 @@ export const AGASTYA_LEADS: ChartData = {
 };
 
 export const RSA: Full = {
-  title: "Only 1 in 10 inquiries qualified. How did that become 1 in 2?",
+  title: "Only 1 in 10 leads was worth a call. Here's how it became 1 in 2.",
   stats: [
-    ["5×", "as many qualified leads per 100 inquiries"],
-    ["80%", "lower estimated cost per qualified lead"],
-    ["10% → 50%", "share of inquiries that qualified"],
+    ["5×", "as many qualified leads from every 100"],
+    ["10% → 50%", "of leads qualified, as reported by RSA's sales team"],
+    ["~$3.20", "in ad spend per qualified lead today (estimate)"],
+    ["$65K+", "the training fee those leads have to afford"],
   ],
+  intro: "Leads were never the problem. Too many came from people who couldn't afford the training, or were still too young to start it. So we stopped paying to attract everyone.",
   blocks: [
-    { type: "text", items: [
-      ["What the cost per inquiry missed", [
-        "Right Source Aviation, a pilot training academy in India, could attract inquiries at a low cost. The sales team saw the problem when it followed up. Only about 10 of every 100 inquiries came from applicants who were a good fit.",
-        "The training cost roughly US$38,000 to US$65,000. Some applicants had no way to fund it. Others were still in ninth or tenth grade. They wanted to fly, but they were years away from starting.",
-      ]],
-      ["Who could take the next step?", [
-        "We used income-based audience filters and excluded students in grades 9 and 10. We also tailored each ad to the applicant's stage of training.",
-        "Someone exploring a career as a pilot could attend a webinar about training costs. A licensed pilot could reserve a spot in an advanced course for a specific aircraft.",
-      ]],
-      ["What changed for the sales team", [
-        "Before, the team had to work through about ten inquiries to find one qualified applicant. Afterward, it took just two. That gave the team 40 more qualified prospects for every 100 inquiries, while the average cost per inquiry stayed about the same.",
-      ]],
-      ["How we calculated the savings", [
-        "Right Source Aviation's sales team reported the qualification rates. At a steady cost per inquiry, paying for two inquiries instead of ten to find one qualified applicant reduces the estimated cost by 80%. These figures measure qualified leads, not enrollments.",
-      ]],
+    { type: "photos", columns: 1, photos: [{ src: "case-rsa-students", width: 960, height: 600, caption: "Right Source Aviation (RSA) students with a training aircraft.", alt: "Student pilots in uniform around a white RSA training aircraft" }] },
+    {
+      type: "split",
+      photo: { src: "case-rsa-creative-fee", width: 720, height: 720, caption: "The fee, in plain sight: \"Starts from 60 lakhs+\".", alt: "RSA creative: Confused about how to become a pilot? CPL training fee starts from 60 lakhs+" },
+      heading: "Everyone dreams of flying. Few can start this year.",
+      text: [
+        "Right Source Aviation trains airline pilots in India. It's a dream a lot of people share, so getting leads was easy.",
+        "Then the sales team started calling.",
+        "Some leads were still in ninth or tenth grade. Others had no way to fund training that starts at ₹60 lakh, about $65,000. Out of every ten people they called, about one was a real fit.",
+        "RSA didn't want more leads. It wanted the right ones.",
+        "The easy fix was to chase a lower cost per lead. But a cheap lead who can't enroll is still a wasted call.",
+        "So we did something most advertisers avoid. We gave people reasons not to click.",
+      ],
+    },
+    { type: "callout", title: "We put the price on the ad." },
+    { type: "split", heading: "Why leads didn't qualify", list: [
+      ["Age.", "Still in school, years away from training."],
+      ["Funds.", "No way to cover the fee."],
     ] },
+    { type: "text", heading: "Three filters before a lead reaches sales", columns: 3, items: [
+      ["1. Who sees the ad", ["Targeting built around families earning ₹10 lakh or more a year. Students in grades 9 and 10 left out."]],
+      ["2. What the ad says", ["The training fee is printed on it, so people can rule themselves out before they click."]],
+      ["3. What the form asks", ["Age, family income and start date, so sales knows who to call first."]],
+    ] },
+    { type: "dots", heading: "40 more people worth calling in every 100 leads", groups: [
+      ["Before: 10 in 100 qualified", 10, "Ten calls to find one good applicant."],
+      ["After: 50 in 100 qualified", 50, "Two calls to find one good applicant."],
+    ], note: "Qualification rates are tracked by RSA's sales team, not by Meta." },
+    { type: "chart", chart: {
+      title: "Average cost per lead, 2026 (in rupees)",
+      bars: [["Jan 11 to Feb 9", 127], ["Feb 14 to Mar 15", 137], ["Mar 9 to Apr 8", 153], ["May 12 to Jun 10", 161]],
+      peak: [],
+      note: "Leads include WhatsApp conversations. Two report periods overlap in March.",
+    } },
+    { type: "text", columns: 1, items: [["What a qualified lead costs", ["Leads averaged about ₹150 each across our monthly reports. When half of them qualify, that's about ₹300, or $3.20, for a lead worth calling."]]] },
     {
       type: "shots",
-      heading: "Inside the ad account",
-      intro: "The campaign reports show why it matters to follow an inquiry beyond the first click. Meta counts a message, a form submission and a website lead as different results. The sales team determines which applicants qualify.",
-      shots: [
-        { src: "case-rsa-march-2024", width: 1436, height: 485, title: "March 1–30, 2024", caption: "Messaging conversations and form leads", alt: "Meta Ads Manager, March 2024: messaging conversations and form leads, 133,213.82 rupees total spent" },
-        { src: "case-rsa-april-2026", width: 1436, height: 485, title: "April 1–29, 2026", caption: "Website leads, messages and form leads", alt: "Meta Ads Manager, April 2026: website leads, messages and form leads, 246,280.63 rupees total spent" },
-      ],
-      note: "Source: Meta Ads Manager. Spend appears in Indian rupees. The two periods have different budgets and campaign mixes, so their totals cannot establish the change in qualification rate.",
+      heading: "Inside Meta Ads Manager",
+      shots: [{ src: "case-rsa-campaigns", width: 1238, height: 270, title: "April 1–29, 2026", caption: "Webinar and seminar campaigns highlighted", alt: "Meta Ads Manager, April 2026: 328 website leads at ₹174.84, 29 at ₹1,350.08, 367 messaging conversations at ₹89.97 and 40 form leads at ₹724.65" }],
+      note: "The webinar and seminar campaigns, highlighted, brought in 695 of these 764 leads, at about ₹130 each. The other two cost far more. Screenshot cropped, highlights added.",
     },
-    { type: "callout", title: "What would your admissions team find?", text: "Take your last 100 inquiries. How many families needed a grade you offer, could cover tuition and wanted to start this term? Divide the ad spend that generated those inquiries by the number of families who qualified. That's your cost per qualified inquiry." },
+    {
+      type: "photos",
+      heading: "The ad did the first round of screening",
+      intro: "Each ad opens with the dream and follows it with the fee. The next step is a free webinar or a guidance session, where serious applicants can ask about costs before they commit.",
+      columns: "3-equal",
+      photos: [
+        { src: "case-rsa-creative-career", width: 720, height: 720, alt: "RSA creative: Start your pilot career, with the training fee shown" },
+        { src: "case-rsa-creative-journey", width: 720, height: 720, alt: "RSA creative: Your journey to becoming an airline pilot starts here, with the training fee shown" },
+        { src: "case-rsa-creative-fee", width: 720, height: 720, alt: "RSA creative: Confused about how to become a pilot, with the training fee shown" },
+      ],
+      note: "RSA ad creatives, March 2026. \"CPL\" here means commercial pilot license.",
+    },
+    { type: "split", heading: "Four questions that save a sales call", text: ["We wrote these into the form for RSA's flight training page."], list: [
+      ["How old are you?", "Rules out those too young to start"],
+      ["What does your family earn in a year?", "Shows who can fund the training"],
+      ["Where are you with your ground school exams?", "Shows how far along they are"],
+      ["When do you plan to start?", "Within 3 months, or after a year"],
+    ] },
+    { type: "callout", title: "RSA didn't need more leads. It needed fewer of the wrong ones.", text: "Amounts converted at ₹93 to the dollar. Qualified leads are not enrollments." },
   ],
 };
 
@@ -139,39 +176,74 @@ export const PROPEL: Full = {
 };
 
 export const IP_STUDY: Full = {
+  title: "10,000 school visits a year. What if the schools reached out first?",
   stats: [
-    ["878", "school inquiries in under 12 weeks"],
-    ["3.3×", "as many inquiries in week 6 as in week 1"],
-    ["~40%", "projected reduction in cost per school won"],
+    ["877", "school inquiries in 12 weeks"],
+    ["3.3×", "weekly inquiries, from week 1 to the week 6 peak"],
+    ["$1.87", "in ad spend per Active Play inquiry"],
+    ["~40%", "lower cost per school won (projected)"],
   ],
+  intro: "IP Study Hub had more than 100 sales reps visiting schools cold. We used ads to find the interested schools first, so reps could travel for booked meetings instead.",
   blocks: [
-    { type: "text", items: [
-      ["The cost of a cold visit", [
-        "A sales rep could spend a day visiting schools, leave sample books at every stop and still come home without meeting a single person who chose the textbooks.",
-        "At IP Study Hub, a K–8 publisher in India, more than 100 reps made around 10,000 school visits a year. Most samples never reached a decision-maker.",
-        "We estimate that one rep's day in the field costs about INR 10,000. Even when no one agreed to meet, the publisher still paid for travel, hotels and sample books.",
-      ]],
-      ["What if the school reached out first?", [
-        "We introduced Active Play and Cyber Tales through Meta ads. Interested schools filled out a form on IP Study Hub's website. A product expert then walked them through the books online.",
-        "Reps traveled only after a principal or department head booked a meeting. If a school decided during the demo that the books weren't a fit, the team could skip the trip and save the travel and sampling costs.",
-      ]],
+    { type: "photos", columns: 1, photos: [{ src: "case-ip-study-active-play", width: 1425, height: 795, caption: "The Active Play page our ads send schools to.", alt: "Active Play page: Don't just change your kindergarten books, change the kindergarten experience" }] },
+    {
+      type: "split",
+      photo: { src: "case-ip-study-principal", width: 806, height: 1010, caption: "Our ad to principals: \"Does your desk look like this every year?\"", alt: "IP Study creative: a principal at a desk behind a tall stack of sample textbooks" },
+      heading: "The books weren't reaching the people who choose them",
+      text: [
+        "A sales rep could spend a whole day visiting schools, leave sample books at every stop, and still come home without meeting a single person who chose the textbooks.",
+        "IP Study Hub had more than 100 reps making around 10,000 school visits a year. Most samples never reached a decision-maker.",
+        "And the publisher paid either way. For travel, for hotels, for sample books.",
+        "The usual answer is to hire more reps. We asked a different question: what if the school reached out first?",
+      ],
+    },
+    { type: "text", heading: "So we turned the sales process around.", items: [
+      ["1. The school raises its hand", ["Ads introduce the books. Interested schools fill out a form on the website."]],
+      ["2. An expert shows the books", ["A product expert walks the school through them online."]],
+      ["3. The school books a meeting", ["With the principal or department head, the people who decide."]],
+      ["4. Only then does a rep travel", ["If the books aren't a fit, nobody pays for the trip."]],
     ] },
-    { type: "callout", title: "With fewer wasted trips, we projected that IP Study Hub would spend about 40% less to win each new school." },
-    { type: "text", items: [
-      ["Inside the ad account", ["Weekly inquiries rose from 36 at launch to a peak of 118 in week six. By December 28, the campaigns had generated 878 inquiries."]],
-      ["Why we reduced the budget in December", ["As schools prepared to choose their books, we reduced the budget to match the sales team's capacity. Reps could spend more time following up with schools already considering IP Study Hub's books."]],
-    ] },
+    { type: "callout", title: "What we expect this to change", text: "About 30% higher conversion and about 40% lower cost per school won. These are projections for this school year. We'll replace them with actual results when the sales cycle closes." },
+    { type: "text", columns: 1, items: [["One rep's day in the field, or 35 school inquiries", ["They cost about the same. We estimate a rep's day in the field at ₹10,000, or about $108. At $3.10 per inquiry, with awareness ads included, the same money brings in about 35."]]] },
     { type: "chart", chart: {
-      title: "Weekly website inquiries, October 8 – December 28, 2026",
-      bars: [["1", 36], ["2", 34], ["3", 96], ["4", 104], ["5", 101], ["6", 118], ["7", 105], ["8", 96], ["9", 48], ["10", 50], ["11", 53], ["12*", 37]],
+      title: "School inquiries by week",
+      bars: [["W1", 36], ["W2", 34], ["W3", 96], ["W4", 104], ["W5", 101], ["W6", 118], ["W7", 105], ["W8", 96], ["W9", 48], ["W10", 50], ["W11", 52], ["W12", 37]],
       peak: 5,
-      note: "* Week 12 covers December 24–28, a five-day period. Each inquiry represents a website form submission. A school may submit more than one inquiry.",
+      note: "Week 1 starts October 8. Week 12 is five days. In December we cut the budget to match the sales team's capacity, and cost per inquiry also rose.",
     } },
     {
       type: "shots",
-      shots: [{ src: "case-ip-study-ads-manager", width: 1600, height: 446, title: "Meta Ads Manager", caption: "October 2 – December 2, 2026", alt: "Meta Ads Manager: Active Play with 568 website leads and Cyber Tales with 117 website leads" }],
-      note: "Active Play generated 568 website inquiries and Cyber Tales generated 117. These 685 inquiries are part of the 878 shown above. The screenshot ends December 2, while the chart runs through December 28.",
+      heading: "Live from Meta Ads Manager",
+      shots: [{ src: "case-ip-study-campaigns", width: 1568, height: 231, title: "October 8 – December 28, 2026", caption: "Website leads highlighted", alt: "Meta Ads Manager: Active Play with 726 website leads at ₹173.69 each, Cyber Tales with 151 at ₹624.68 each" }],
+      note: "726 + 151 = 877 website inquiries. ₹173.69 is about $1.87.",
     },
+    { type: "text", items: [
+      ["Active Play: 726 inquiries", ["Kindergarten books. Almost 8 in every 100 clicks became an inquiry."]],
+      ["Cyber Tales: 151 inquiries", ["An AI and robotics series for Grades 1 to 8. A newer subject, at $6.72 per inquiry."]],
+    ] },
+    {
+      type: "photos",
+      heading: "One product, one page, one clear next step",
+      intro: "Kindergarten books and an AI series answer different questions for a principal. So each got its own ads and its own page, and both asked schools to see the books before deciding.",
+      columns: 2,
+      photos: [
+        { src: "case-ip-study-page-active-play", width: 1350, height: 740, caption: "Active Play, for Nursery to UKG.", alt: "The Active Play page for kindergarten books" },
+        { src: "case-ip-study-page-cyber-tales", width: 1350, height: 740, caption: "Cyber Tales, for Grades 1 to 8.", alt: "The Cyber Tales page: Don't just teach students about AI, teach them what they can do with it" },
+      ],
+    },
+    {
+      type: "split",
+      photo: { src: "case-ip-study-form", width: 620, height: 634, caption: "The Active Play inquiry form.", alt: "Inquiry form asking for school name, name, designation, a verified WhatsApp number, state, city and email" },
+      heading: "The form does the first round of qualifying",
+      text: ["Before anyone picks up the phone, the sales team can see:"],
+      list: [
+        ["Who is asking.", "School name and designation"],
+        ["If the number is real.", "WhatsApp check with a one-time code"],
+        ["How big the school is.", "Student strength, from under 50 to 1,000+"],
+        ["What they want.", "Catalogue, samples or a demo"],
+      ],
+    },
+    { type: "callout", title: "IP Study Hub didn't need more reps. It needed its reps in front of schools that had already asked.", text: "Meta ads, October 8 to December 28, 2026. Total ad spend ₹2,52,737. Amounts converted at ₹93 to the dollar. A school may send more than one inquiry. Screenshot cropped, highlights added. Pages and form: ipstudyhub.com, December 29, 2026." },
   ],
 };
 

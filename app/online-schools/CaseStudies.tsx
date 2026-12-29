@@ -85,6 +85,19 @@ type Case = {
 
 const CASES: Case[] = [
   {
+    tab: ["84 paid leaders", "Agastya Foundation"],
+    kind: "Agastya International Foundation · Education nonprofit",
+    title: "A remote campus. A premium ticket. 84 school leaders in one room.",
+    stat: ["84", "school leaders paid to attend"],
+    visual: <Chart {...AGASTYA_LEADS} />,
+    story: [
+      "Agastya had reached over 40 million children but wanted greater visibility among private schools.",
+      "Together, we conceptualized the Education Leaders Conclave 2026. The challenge was convincing school leaders to pay up to $215, travel to a remote campus and spend three days away from school.",
+      "Starting with an ad account with almost no history, we generated 1,542 leads and brought together 84 school leaders from across India.",
+    ],
+    full: AGASTYA,
+  },
+  {
     tab: ["5x qualified leads", "RSA, pilot training"],
     kind: "Right Source Aviation · Pilot training academy",
     title: "From 10% to 50% qualified leads. 80% lower cost per qualified lead.",
@@ -117,23 +130,10 @@ const CASES: Case[] = [
     full: PROPEL,
   },
   {
-    tab: ["84 paid leaders", "Agastya Foundation"],
-    kind: "Agastya International Foundation · Education nonprofit",
-    title: "A remote campus. A premium ticket. 84 school leaders in one room.",
-    stat: ["84", "school leaders paid to attend"],
-    visual: <Chart {...AGASTYA_LEADS} />,
-    story: [
-      "Agastya had reached over 40 million children but wanted greater visibility among private schools.",
-      "Together, we conceptualized the Education Leaders Conclave 2026. The challenge was convincing school leaders to pay up to $215, travel to a remote campus and spend three days away from school.",
-      "Starting with an ad account with almost no history, we generated 1,542 leads and brought together 84 school leaders from across India.",
-    ],
-    full: AGASTYA,
-  },
-  {
-    tab: ["878 school inquiries", "IP Study Hub"],
+    tab: ["877 school inquiries", "IP Study Hub"],
     kind: "IP Study Hub · K–8 educational publisher",
     title: "10,000 school visits a year. Who actually saw the books?",
-    stat: ["878", "school inquiries in under 12 weeks"],
+    stat: ["877", "school inquiries in under 12 weeks"],
     visual: (
       <div className="swap">
         <p><b>Before:</b> reps visited schools cold.</p>
@@ -143,7 +143,7 @@ const CASES: Case[] = [
     story: [
       "With over 100 sales representatives, IP Study Hub was visiting thousands of schools every year. Yet most book samples never reached a decision-maker.",
       "We changed the order of things. Schools discovered the books online, experienced a product demo and scheduled a meeting before a representative visited.",
-      "878 school inquiries in under 12 weeks. Five schools in the UAE also entered advanced curriculum adoption discussions.",
+      "877 school inquiries in under 12 weeks. Five schools in the UAE also entered advanced curriculum adoption discussions.",
     ],
     full: IP_STUDY,
   },
@@ -167,13 +167,57 @@ function FullBlock({ block }: { block: Block }) {
   switch (block.type) {
     case "text":
       return (
-        <div className="full-text">
-          {block.items.map(([h, ps]) => (
-            <section key={h}>
-              <h4>{h}</h4>
-              {ps.map((p) => <p key={p}>{p}</p>)}
-            </section>
-          ))}
+        <div className="full-shots">
+          {block.heading && <h4 className="big">{block.heading}</h4>}
+          <div className="full-text" data-columns={block.columns}>
+            {block.items.map(([h, ps]) => (
+              <section key={h}>
+                <h4>{h}</h4>
+                {ps.map((p) => <p key={p}>{p}</p>)}
+              </section>
+            ))}
+          </div>
+        </div>
+      );
+    case "split": {
+      const list = block.list && (
+        <ul>
+          {block.list.map(([b, rest]) => <li key={b}><b>{b}</b> {rest}</li>)}
+        </ul>
+      );
+      return (
+        <div className="full-split" data-photo={!!block.photo}>
+          {block.photo && (
+            <figure>
+              <Picture {...block.photo} />
+              <figcaption>{block.photo.caption}</figcaption>
+            </figure>
+          )}
+          <section>
+            <h4 className="big">{block.heading}</h4>
+            {block.text?.map((p) => <p key={p}>{p}</p>)}
+            {block.photo && list}
+          </section>
+          {!block.photo && list}
+        </div>
+      );
+    }
+    case "dots":
+      return (
+        <div className="full-shots">
+          <h4 className="big">{block.heading}</h4>
+          <div className="full-dots">
+            {block.groups.map(([title, filled, text]) => (
+              <section key={title}>
+                <h4>{title}</h4>
+                <div aria-hidden="true">
+                  {Array.from({ length: 100 }, (_, i) => <i key={i} data-on={i < filled} />)}
+                </div>
+                <p>{text}</p>
+              </section>
+            ))}
+          </div>
+          <p className="small">{block.note}</p>
         </div>
       );
     case "chart":
@@ -246,6 +290,7 @@ function FullCase({ full }: { full: Full }) {
     <>
       {full.title && <h3>{full.title}</h3>}
       <Stats stats={full.stats} />
+      {full.intro && <p className="full-intro">{full.intro}</p>}
       {full.blocks.map((b, i) => <FullBlock key={i} block={b} />)}
     </>
   );
