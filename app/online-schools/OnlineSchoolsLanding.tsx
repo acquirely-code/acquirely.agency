@@ -5,6 +5,7 @@ import CaseStudies from "./CaseStudies";
 import CountUp from "./CountUp";
 import FamilyPicker from "./FamilyPicker";
 import VideoSlot from "./VideoSlot";
+import Wins, { type Win } from "./Wins";
 import { BookButton, IMG } from "./shared";
 
 const NAV = [
@@ -46,34 +47,25 @@ const CHANGES = [
   },
 ];
 
-type Win = { src: string; width: number; height: number; alt: string; who: string; line: string };
-
-// The homepage "Wall of wins", grouped into three columns of similar height.
+// Client screenshots (phone numbers wiped), grouped into three columns of similar height.
 const WINS: Win[][] = [
   [
     { src: "whatsapp-payal", width: 738, height: 1440, alt: "WhatsApp from Payal at Patoola: fewer cancellations, more prepaid orders, higher AOV and stable ROAS after a month with Acquirely", who: "Payal · Patoola", line: '"The results have been really encouraging!"' },
     { src: "whatsapp-creste", width: 480, height: 347, alt: "WhatsApp: Creste team says the Dussehra kits are almost sold out and asks to pause the ads", who: "Creste Kids", line: "Almost sold out before Dussehra, an Indian festival. The client asked us to pause." },
+    { src: "win-ip-study", width: 738, height: 782, alt: "Meta Ads app: IP Study campaigns. Active Play with 726 website leads at ₹173.69 each, Cyber Tales with 151 at ₹624.68", who: "IP Study Hub", line: "726 leads from one campaign." },
   ],
   [
     { src: "whatsapp-karthik", width: 480, height: 351, alt: "WhatsApp testimonial from Karthik recommending Kunal and the Acquirely team", who: "Karthik · founder, Old School Station", line: '"Consistent results at scale. Highly recommend"' },
-    { src: "win-kenzai", width: 480, height: 447, alt: "Meta Ads app: Kenzai Puzzles prospecting campaign with 954 website purchases", who: "TacTow · formerly Kenzai Puzzles", line: "954 purchases from one prospecting campaign." },
-    { src: "win-patoola", width: 480, height: 469, alt: "Meta Ads app: Patoola prospecting campaign with 48 website purchases", who: "Patoola", line: "48 purchases from a single prospecting campaign." },
+    { src: "whatsapp-civilera-quality", width: 588, height: 1045, alt: "WhatsApp group with CivilEra. Premjit: Ad booking quality, so far so good. Kunal: cost per lead has dropped by about 70%", who: "Premjit · CivilEra", line: '"Ad booking quality - so far so good"' },
+    { src: "win-2nd-careers", width: 738, height: 957, alt: "Meta Ads app: 2ndCareers campaigns, both marked high performing. Prospecting with 16 website leads at ₹33.69, awareness with 29.7K reach", who: "2nd Careers", line: "29.7K reach from one awareness campaign." },
   ],
   [
-    { src: "win-tactow-ad-sets", width: 480, height: 658, alt: "Meta Ads app: TacTow ad sets. Broad Pack 2 with 105 purchases, Winner Creatives with 35", who: "TacTow · ad sets", line: "Every weekly creative Pack tracked to purchases, not clicks." },
-    { src: "win-gharaana", width: 480, height: 634, alt: "Meta Ads app: Gharaana prospecting and retargeting campaigns, both active", who: "Gharaana", line: "High-ticket furniture, sold through prospecting and retargeting." },
+    { src: "whatsapp-civilera-enrolling", width: 588, height: 777, alt: "WhatsApp group with CivilEra. Kunal: cost per result is below 900. Premjit: even at good times it was 1000 to 1200, and all the 35+ experienced are joining, which was unexpected", who: "Premjit · CivilEra", line: '"all the 35+ experienced are joining"' },
+    { src: "win-civilera", width: 738, height: 768, alt: "Meta Ads app: CivilEra prospecting campaign with 67 website leads at ₹1.20K each, and a call booking campaign with 21 conversions", who: "CivilEra", line: "67 leads from one prospecting campaign." },
+    { src: "whatsapp-2nd-careers", width: 588, height: 385, alt: "WhatsApp group with 2nd Careers: Crossed 5000 today, yay! Please let me know when 2nd Careers in Impact campaigns can start", who: "Sudha · founder, 2nd Careers", line: '"Crossed 5000 today, yay!"' },
+    { src: "win-agastya", width: 738, height: 598, alt: "Meta Ads app: Agastya Conclave 2026 campaigns. Final Call #2 with 159 form leads at ₹248.17 each, Final Call with 13 website leads", who: "Agastya International Foundation", line: "159 leads from one campaign for the 2026 conclave." },
   ],
 ];
-
-// Wide dashboard shots get a full row each so the numbers stay readable.
-const WIDE_WINS: Win[] = [
-  { src: "win-tactow", width: 1000, height: 219, alt: "TacTow Meta Ads Manager: 768 website purchases, about $24.4K purchase value, 3.83 ROAS, last 30 days", who: "TacTow · Ads Manager", line: "768 purchases at 3.83 ROAS in 30 days." },
-  { src: "win-gharaana-shopify", width: 900, height: 92, alt: "Gharaana Shopify: about $11.4K total sales in the last 7 days, up 28%; sessions up 52%; orders up 30%", who: "Gharaana · Shopify", line: "$11.4K in a week, up 28%." },
-];
-
-function WinCaption({ who, line }: Win) {
-  return <figcaption><span>{who}</span>{line}</figcaption>;
-}
 
 const AUDIT = [
   ["New or warm?", "How much of your spend goes to families who already know you."],
@@ -298,26 +290,7 @@ export default function OnlineSchoolsLanding() {
               <h3>Straight from Ads Manager and client chats</h3>
               <p>Screenshots from client accounts and chats. Cropped for privacy. Every number is exactly as the platform shows it.</p>
             </div>
-            <div className="wins">
-              {WINS.map((col, i) => (
-                <div key={i}>
-                  {col.map((w) => (
-                    <figure key={w.src} className="shot-card">
-                      <img src={`${IMG}/${w.src}.webp`} alt={w.alt} width={w.width} height={w.height} loading="lazy" decoding="async" />
-                      <WinCaption {...w} />
-                    </figure>
-                  ))}
-                </div>
-              ))}
-            </div>
-            {WIDE_WINS.map((w) => (
-              <figure key={w.src} className="shot-card wide">
-                <div className="scroller" tabIndex={0} role="region" aria-label={`${w.who} screenshot`}>
-                  <img src={`${IMG}/${w.src}.webp`} alt={w.alt} width={w.width} height={w.height} loading="lazy" decoding="async" />
-                </div>
-                <WinCaption {...w} />
-              </figure>
-            ))}
+            <Wins columns={WINS} />
           </div>
         </section>
 
@@ -545,7 +518,6 @@ export default function OnlineSchoolsLanding() {
             <img src={`${IMG}/logo-acquirely-white.webp`} alt="Acquirely, the science behind scale" width={480} height={156} loading="lazy" decoding="async" />
             <div className="ft-contact">
               <a href="mailto:team@acquirely.in">team@acquirely.in</a>
-              <a href="mailto:acquirely.contact@gmail.com">acquirely.contact@gmail.com</a>
             </div>
           </div>
           <div className="cities">
@@ -564,15 +536,8 @@ export default function OnlineSchoolsLanding() {
             </p>
           </div>
           <div className="ft-notes">
-            <p>Results come from individual client accounts and are not a promise of what you'll get. Yours will depend on your school, tuition, budget and market.</p>
             <p>This site is not part of the Meta or Facebook website and is not endorsed by Meta Platforms, Inc. Meta and Facebook are trademarks of Meta Platforms, Inc.</p>
-          </div>
-          <div className="ft-end">
-            <p>© 2027 Acquirely. All rights reserved.</p>
-            <div>
-              <a href="/privacy-policy">Privacy policy</a>
-              <a href="/term-and-services">Terms</a>
-            </div>
+            <p><a href="/privacy-policy">Privacy policy</a></p>
           </div>
         </div>
       </footer>

@@ -65,12 +65,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.4,
     },
-      {
-      url: `${baseUrl}/thank-you`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
     {
       url: `${baseUrl}/privacypolicy`,
       lastModified: new Date(),
