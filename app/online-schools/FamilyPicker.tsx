@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IMG } from "./shared";
 
 const US_NOTE =
@@ -21,13 +21,34 @@ const FAMILIES = [
 
 export default function FamilyPicker() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false); // while the mouse or keyboard focus is on it
+  const [picked, setPicked] = useState(false); // after a click, the visitor's choice stays
+
+  // Shows the next family every 5 seconds.
+  useEffect(() => {
+    if (paused || picked || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => setActive((active + 1) % FAMILIES.length), 5000);
+    return () => clearTimeout(timer);
+  }, [active, paused, picked]);
+
+  const pick = (i: number) => {
+    setActive(i);
+    setPicked(true);
+  };
+
   return (
     <div className="picker">
       <p className="picker-q">Which family are you trying to reach?</p>
-      <div className="picker-row">
+      <div
+        className="picker-row"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
         <div className="picker-btns">
           {FAMILIES.map((f, i) => (
-            <button key={f.src} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
+            <button key={f.src} type="button" aria-pressed={i === active} onClick={() => pick(i)}>
               {f.label}
             </button>
           ))}
@@ -48,7 +69,12 @@ export default function FamilyPicker() {
           ))}
         </div>
       </div>
-      <p className="picker-note">{FAMILIES[active]?.note}</p>
+      {/* The notes share one spot, so the page doesn't move when a longer one shows. */}
+      <div className="picker-notes">
+        {[...new Set(FAMILIES.map((f) => f.note))].map((note) => (
+          <p key={note} className="picker-note" data-open={note === FAMILIES[active]?.note}>{note}</p>
+        ))}
+      </div>
     </div>
   );
 }

@@ -124,9 +124,10 @@ const DAYS = [
   ["Days 60 to 90", "Your team's feedback has had time to work, so you can judge lead quality fairly."],
 ];
 
-const FAQ = [
+const FAQ: [string, string][] = [
   ["Did your ads bring in all 3,547 enrollments?", "Not all of them. Most of the inquiries came from ads, and some came from referrals and other sources. On the ads side, qualified leads rose 80% at a stable cost per qualified lead, while the average budget grew 80%."],
   ["Our budget is much smaller. Will this still work?", "The first step is always to align on your vision, what makes your school different and who you want to reach. We build and optimize the campaign from there. If your budget is too small for our fee to make sense, we'll say so on the call."],
+  ["We're not currently running ads. Can you still help us?", "Absolutely. You don't need an existing advertising account to get started.\nWe'll look at your school's positioning, the families you want to reach, your enrollment goals and your admissions process. From there, we'll recommend where to start, what budget makes sense and which family segments we'd test first."],
   ["Do we have to advertise outside the US?", "No. You can stay in the US, or add another country when you're ready."],
   ["Where is your team?", "Vancouver, Canada and New Delhi, India. You'll deal with a founder and the specialists running your account."],
   ["We already have an agency. Do we have to switch everything?", "No. We can start with one channel, so you can compare results before you move anything else."],
@@ -158,7 +159,7 @@ export default function OnlineSchoolsLanding() {
 
       <header className="hd" data-position="header">
         <div className="wrap">
-          <img src={`${IMG}/logo-acquirely.webp`} alt="Acquirely, the science behind scale" width={480} height={156} decoding="async" />
+          <a href="https://acquirely.agency/"><img src={`${IMG}/logo-acquirely.webp`} alt="Acquirely home" width={480} height={156} decoding="async" /></a>
           <nav aria-label="Page sections">
             {NAV.map(([href, label]) => (
               <a key={href} href={href}>{label}</a>
@@ -496,7 +497,7 @@ export default function OnlineSchoolsLanding() {
             {FAQ.map(([q, a], i) => (
               <details key={q} open={i === 0}>
                 <summary>{q}</summary>
-                <p>{a}</p>
+                {a.split("\n").map((text) => <p key={text}>{text}</p>)}
               </details>
             ))}
           </div>
@@ -537,14 +538,9 @@ export default function OnlineSchoolsLanding() {
           </div>
           <div className="ft-notes">
             <p>This site is not part of the Meta or Facebook website and is not endorsed by Meta Platforms, Inc. Meta and Facebook are trademarks of Meta Platforms, Inc.</p>
-            <p><a href="/privacy-policy">Privacy policy</a></p>
           </div>
         </div>
       </footer>
-
-      <div className="bookbar" data-position="bar">
-        <BookButton />
-      </div>
     </div>
   );
 }

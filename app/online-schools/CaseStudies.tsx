@@ -85,22 +85,9 @@ type Case = {
 
 const CASES: Case[] = [
   {
-    tab: ["84 paid leaders", "Agastya Foundation"],
-    kind: "Agastya International Foundation · Education nonprofit",
-    title: "A remote campus. A premium ticket. 84 school leaders in one room.",
-    stat: ["84", "school leaders paid to attend"],
-    visual: <Chart {...AGASTYA_LEADS} />,
-    story: [
-      "Agastya had reached over 40 million children but wanted greater visibility among private schools.",
-      "Together, we conceptualized the Education Leaders Conclave 2026. The challenge was convincing school leaders to pay up to $215, travel to a remote campus and spend three days away from school.",
-      "Starting with an ad account with almost no history, we generated 1,542 leads and brought together 84 school leaders from across India.",
-    ],
-    full: AGASTYA,
-  },
-  {
     tab: ["5x qualified leads", "RSA, pilot training"],
-    kind: "Right Source Aviation · Pilot training academy",
-    title: "From 10% to 50% qualified leads. 80% lower cost per qualified lead.",
+    kind: "RSA (Right Source Aviation) · Pilot training",
+    title: "Only 1 in 10 leads was worth a call. So we put the price on the ad.",
     stat: ["5x", "more sales-qualified leads at the same spend"],
     visual: (
       <>
@@ -109,30 +96,30 @@ const CASES: Case[] = [
       </>
     ),
     story: [
-      "For a pilot training academy offering programs worth $38,000–$65,000, only 1 in 10 inquiries qualified. Many applicants couldn't afford the training or were years away from starting.",
-      "We rebuilt the targeting, introduced screening criteria and tailored the ad messaging to applicants at different stages.",
-      "The result? 1 in 2 inquiries qualified, while the cost per inquiry remained stable.",
+      "Lots of people dream of flying, so getting leads was easy. Then the sales team started calling. Some leads were still in ninth or tenth grade. Others had no way to fund training that starts at about $65,000.",
+      "A cheap lead who can't enroll is still a wasted call. So we gave the wrong people reasons not to click. We focused on families with the income for it, left out grades 9 and 10, and printed the fee on the ad.",
+      "RSA didn't need more leads. It needed fewer of the wrong ones.",
     ],
     full: RSA,
   },
   {
-    tab: ["125+ paid to come", "Propel Curriculum"],
-    kind: "Propel Curriculum",
-    title: "They asked for leads. We suggested a paid conference.",
-    stat: ["125+", "paid to come. We promised 100."],
-    visual: <PropelVideo />,
+    tab: ["84 paid leaders", "Agastya Foundation"],
+    kind: "Agastya International Foundation · Paid event for a nonprofit",
+    title: "A remote campus. A premium ticket. How we brought 84 school leaders together.",
+    stat: ["84", "school leaders paid to attend"],
+    visual: <Chart {...AGASTYA_LEADS} />,
     story: [
-      "In 2024, Propel Curriculum came to us for leads. They were a team of seven in Delhi doing deep work in project-based learning, but only a handful of local schools used their curriculum. They wanted to expand beyond Delhi.",
-      "We asked who would follow up with the leads.",
-      "They didn't have a sales team.",
-      "So we suggested something else. Bring school principals to Delhi and let them experience the work for themselves.",
+      "Agastya, one of India's leading education nonprofits, wanted to be better known among private schools. So we helped shape a paid, three-day conclave on schools in the AI era, then took on filling the room.",
+      "It wasn't an easy room to fill. Tickets cost up to $215. The campus was 75 miles from the nearest major city. The ad account had almost no history. We started with what had worked for Propel, then kept testing new angles.",
+      "From December 10 to 12, 2026, 84 leaders from schools across India were in that room.",
+      "Agastya wanted private schools to know its work. 84 of their leaders came to see it for themselves.",
     ],
-    full: PROPEL,
+    full: AGASTYA,
   },
   {
     tab: ["877 school inquiries", "IP Study Hub"],
-    kind: "IP Study Hub · K–8 educational publisher",
-    title: "10,000 school visits a year. Who actually saw the books?",
+    kind: "IP Study Hub · School book publisher",
+    title: "10,000 school visits a year. What if the schools reached out first?",
     stat: ["877", "school inquiries in under 12 weeks"],
     visual: (
       <div className="swap">
@@ -141,11 +128,25 @@ const CASES: Case[] = [
       </div>
     ),
     story: [
-      "With over 100 sales representatives, IP Study Hub was visiting thousands of schools every year. Yet most book samples never reached a decision-maker.",
-      "We changed the order of things. Schools discovered the books online, experienced a product demo and scheduled a meeting before a representative visited.",
-      "877 school inquiries in under 12 weeks. Five schools in the UAE also entered advanced curriculum adoption discussions.",
+      "A sales rep could spend a whole day visiting schools, leave sample books at every stop, and come home without meeting a single person who chose the textbooks. IP Study Hub had more than 100 reps doing this.",
+      "So we turned the process around. Ads introduce the books, and interested schools fill out a form. A product expert shows them the books online. A rep travels only once a principal or department head has booked a meeting. We project about 40% lower cost per school won.",
+      "IP Study Hub didn't need more reps. It needed them in front of schools that had already asked.",
     ],
     full: IP_STUDY,
+  },
+  {
+    tab: ["125+ paid to come", "Propel Curriculum"],
+    kind: "Propel Curriculum · Paid conference for school leaders",
+    title: "They had no sales team. So we brought school leaders to them.",
+    stat: ["125+", "paid to come. We promised 100."],
+    visual: <PropelVideo />,
+    story: [
+      "In 2024, Propel wanted leads. They were a team of seven in Delhi doing deep work in project-based learning. We asked who would follow up. There was no sales team.",
+      "So we suggested a conference instead. In India, publishers usually sponsor these. We told Propel to charge for theirs, and committed to bringing 100 school leaders. More than 125 people paid to come, on about $3.2K of ad spend.",
+      "It led to $215K+ in first-year business. City Montessori School in Lucknow, the world's largest by enrollment, went on to adopt the curriculum.",
+      "Propel asked for leads. What they needed was a room full of the right people.",
+    ],
+    full: PROPEL,
   },
 ];
 
