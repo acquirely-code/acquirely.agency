@@ -161,7 +161,11 @@ html:has(.os){background:#F7F9FC;scroll-padding-top:24px}
 .os .fill{min-width:64px;padding:7px 11px;white-space:nowrap;background:#D9DEE8;font-weight:700;border-radius:8px}
 .os .bar-row:last-child .fill{background:var(--btn);color:#fff}
 .os .video img{border-radius:14px;aspect-ratio:16/9;object-fit:cover;width:100%;box-shadow:var(--lift)}
-.os .video span{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700;font-size:16px;color:var(--ink)}
+.os .video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;box-shadow:var(--lift)}
+.os .video div{position:relative}
+.os .video svg{position:absolute;right:14px;bottom:14px;width:56px;height:56px;filter:drop-shadow(0 6px 16px rgba(11,15,25,.45));transition:transform .2s}
+.os .video:hover svg{transform:scale(1.08)}
+.os .video span{display:block;margin-top:14px;font-weight:700;font-size:16px;color:var(--ink)}
 .os .video:hover span{color:var(--indigo-2)}
 .os .swap{display:grid;gap:10px}
 .os .swap p{background:#fff;border:1px solid #DCE6F5;padding:14px 18px;border-radius:12px}

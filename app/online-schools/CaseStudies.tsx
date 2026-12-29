@@ -39,6 +39,40 @@ function Chart({ title, bars, peak, note }: ChartData) {
   );
 }
 
+// Wistia video of Propel's conference. The player loads only after a click, so it doesn't slow the page.
+const PROPEL_VIDEO = "https://fast.wistia.net/embed/iframe/l92ehzkidg?autoPlay=true&playerColor=4F46E5";
+const focusPlayer = (el: HTMLIFrameElement | null) => el?.focus();
+
+function PropelVideo() {
+  const [playing, setPlaying] = useState(false);
+  if (playing) {
+    return (
+      <div className="video">
+        <iframe ref={focusPlayer} src={PROPEL_VIDEO} title="Immersion 2024 conference highlights" allow="autoplay; fullscreen" allowFullScreen />
+      </div>
+    );
+  }
+  return (
+    <a className="video" href={PROPEL_VIDEO} onClick={(e) => { e.preventDefault(); setPlaying(true); }}>
+      <div>
+        <img
+          src={`${IMG}/propel-immersion-video.webp`}
+          alt="Title frame of the Immersion 2024 highlights video, a PBL conference for school leaders"
+          width={1280}
+          height={720}
+          loading="lazy"
+          decoding="async"
+        />
+        <svg aria-hidden="true" width="68" height="68" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="20" fill="#4F46E5" />
+          <path d="M16 12v16l13-8z" fill="#fff" />
+        </svg>
+      </div>
+      <span>Watch the conference highlights</span>
+    </a>
+  );
+}
+
 // The rest of a shorter story, also opened with "Read more".
 type Rest = { lead: string; before: string[]; turn: string; after: string[] };
 
@@ -78,25 +112,7 @@ const CASES: Case[] = [
     kind: "Propel Curriculum",
     title: "They asked for leads. We suggested a paid conference.",
     stat: ["125+", "paid to come. We promised 100."],
-    visual: (
-      <a className="video" href="https://www.youtube.com/watch?v=5zMJaC-6vKU">
-        <img
-          src={`${IMG}/propel-immersion-video.webp`}
-          alt="Title frame of the Immersion 2024 highlights video, a PBL conference for school leaders"
-          width={1280}
-          height={720}
-          loading="lazy"
-          decoding="async"
-        />
-        <span>
-          <svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40">
-            <circle cx="20" cy="20" r="20" fill="#4F46E5" />
-            <path d="M16 12v16l13-8z" fill="#fff" />
-          </svg>
-          Watch the conference highlights
-        </span>
-      </a>
-    ),
+    visual: <PropelVideo />,
     story: [
       "In 2024, Propel Curriculum came to us for leads. They were a team of seven in Delhi doing deep work in project-based learning, but only a handful of local schools used their curriculum. They wanted to expand beyond Delhi.",
       "We asked who would follow up with the leads.",
@@ -118,6 +134,19 @@ const CASES: Case[] = [
     },
   },
   {
+    tab: ["84 paid leaders", "Agastya Foundation"],
+    kind: "Agastya International Foundation · Education nonprofit",
+    title: "A remote campus. A premium ticket. 84 school leaders in one room.",
+    stat: ["84", "school leaders paid to attend"],
+    visual: <Chart {...AGASTYA_LEADS} />,
+    story: [
+      "Agastya had reached over 40 million children but wanted greater visibility among private schools.",
+      "Together, we conceptualized the Education Leaders Conclave 2026. The challenge was convincing school leaders to pay up to $215, travel to a remote campus and spend three days away from school.",
+      "Starting with an ad account with almost no history, we generated 1,542 leads and brought together 84 school leaders from across India.",
+    ],
+    full: AGASTYA,
+  },
+  {
     tab: ["878 school inquiries", "IP Study Hub"],
     kind: "IP Study Hub · K–8 educational publisher",
     title: "10,000 school visits a year. Who actually saw the books?",
@@ -134,19 +163,6 @@ const CASES: Case[] = [
       "878 school inquiries in under 12 weeks. Five schools in the UAE also entered advanced curriculum adoption discussions.",
     ],
     full: IP_STUDY,
-  },
-  {
-    tab: ["84 paid leaders", "Agastya Foundation"],
-    kind: "Agastya International Foundation · Education nonprofit",
-    title: "A remote campus. A premium ticket. 84 school leaders in one room.",
-    stat: ["84", "school leaders paid to attend"],
-    visual: <Chart {...AGASTYA_LEADS} />,
-    story: [
-      "Agastya had reached over 40 million children but wanted greater visibility among private schools.",
-      "Together, we conceptualized the Education Leaders Conclave 2026. The challenge was convincing school leaders to pay up to $215, travel to a remote campus and spend three days away from school.",
-      "Starting with an ad account with almost no history, we generated 1,542 leads and brought together 84 school leaders from across India.",
-    ],
-    full: AGASTYA,
   },
 ];
 
@@ -262,7 +278,8 @@ export default function CaseStudies() {
                 <p className="case-n">{c.stat[0]}</p>
                 <p>{c.stat[1]}</p>
               </div>
-              <div className="case-visual">{c.visual}</div>
+              {/* The key resets the video when its case is closed, so it stops playing. */}
+              <div key={String(i === active)} className="case-visual">{c.visual}</div>
             </div>
             <div className="case-body">
               <p className="kind">{c.kind}</p>
