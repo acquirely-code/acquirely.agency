@@ -2,7 +2,7 @@ import { BookButton } from "./shared";
 
 // Wistia media ID of the sales video: the last part of its share link, e.g. "abc123xyz9"
 // from https://acquirely.wistia.com/medias/abc123xyz9. While this is empty, a blank frame holds the space.
-const WISTIA_ID = "";
+const WISTIA_ID = "q3vv9qkj73";
 
 export default function VideoSlot() {
   return (
@@ -16,7 +16,7 @@ export default function VideoSlot() {
           <div className="vsl-frame">
             {WISTIA_ID ? (
               <iframe
-                src={`https://fast.wistia.net/embed/iframe/${WISTIA_ID}`}
+                src={`https://fast.wistia.net/embed/iframe/${WISTIA_ID}?playerColor=4F46E5`}
                 title="Acquirely video for private online schools"
                 allow="autoplay; fullscreen"
                 allowFullScreen
