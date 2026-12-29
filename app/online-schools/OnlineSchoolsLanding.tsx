@@ -46,32 +46,34 @@ const CHANGES = [
   },
 ];
 
-const CHATS = [
-  {
-    src: "whatsapp-karthik",
-    height: 351,
-    width: 480,
-    alt: "Karthik: Kunal and the Acquirely team are expert performance marketers who take care of everything end to end on the meta platform. They have a deep understanding of the platform and produce consistent results at scale. Highly recommend",
-    name: "Karthik",
-    rest: ", founder, Old School Station",
-  },
-  {
-    src: "whatsapp-payal",
-    height: 540,
-    width: 738,
-    alt: "Payal: It's been a month since I started working with Acquirely for Patoola, and the results have been really encouraging!",
-    name: "Payal",
-    rest: ", Patoola, a fashion label. Start of a longer message",
-  },
-  {
-    src: "whatsapp-creste",
-    height: 347,
-    width: 480,
-    alt: "Nidhi: Hi, we have almost sold out the Dussehra kits so we will not go ahead with the adv now. Can you please pause them now?",
-    name: "Nidhi",
-    rest: ", Creste Kids, craft kits for children. Dussehra is an Indian festival",
-  },
+type Win = { src: string; width: number; height: number; alt: string; who: string; line: string };
+
+// The homepage "Wall of wins", grouped into three columns of similar height.
+const WINS: Win[][] = [
+  [
+    { src: "whatsapp-payal", width: 738, height: 1440, alt: "WhatsApp from Payal at Patoola: fewer cancellations, more prepaid orders, higher AOV and stable ROAS after a month with Acquirely", who: "Payal · Patoola", line: '"The results have been really encouraging!"' },
+    { src: "whatsapp-creste", width: 480, height: 347, alt: "WhatsApp: Creste team says the Dussehra kits are almost sold out and asks to pause the ads", who: "Creste Kids", line: "Almost sold out before Dussehra, an Indian festival. The client asked us to pause." },
+  ],
+  [
+    { src: "whatsapp-karthik", width: 480, height: 351, alt: "WhatsApp testimonial from Karthik recommending Kunal and the Acquirely team", who: "Karthik · founder, Old School Station", line: '"Consistent results at scale. Highly recommend"' },
+    { src: "win-kenzai", width: 480, height: 447, alt: "Meta Ads app: Kenzai Puzzles prospecting campaign with 954 website purchases", who: "TacTow · formerly Kenzai Puzzles", line: "954 purchases from one prospecting campaign." },
+    { src: "win-patoola", width: 480, height: 469, alt: "Meta Ads app: Patoola prospecting campaign with 48 website purchases", who: "Patoola", line: "48 purchases from a single prospecting campaign." },
+  ],
+  [
+    { src: "win-tactow-ad-sets", width: 480, height: 658, alt: "Meta Ads app: TacTow ad sets. Broad Pack 2 with 105 purchases, Winner Creatives with 35", who: "TacTow · ad sets", line: "Every weekly creative Pack tracked to purchases, not clicks." },
+    { src: "win-gharaana", width: 480, height: 634, alt: "Meta Ads app: Gharaana prospecting and retargeting campaigns, both active", who: "Gharaana", line: "High-ticket furniture, sold through prospecting and retargeting." },
+  ],
 ];
+
+// Wide dashboard shots get a full row each so the numbers stay readable.
+const WIDE_WINS: Win[] = [
+  { src: "win-tactow", width: 1000, height: 219, alt: "TacTow Meta Ads Manager: 768 website purchases, about $24.4K purchase value, 3.83 ROAS, last 30 days", who: "TacTow · Ads Manager", line: "768 purchases at 3.83 ROAS in 30 days." },
+  { src: "win-gharaana-shopify", width: 900, height: 92, alt: "Gharaana Shopify: about $11.4K total sales in the last 7 days, up 28%; sessions up 52%; orders up 30%", who: "Gharaana · Shopify", line: "$11.4K in a week, up 28%." },
+];
+
+function WinCaption({ who, line }: Win) {
+  return <figcaption><span>{who}</span>{line}</figcaption>;
+}
 
 const AUDIT = [
   ["New or warm?", "How much of your spend goes to families who already know you."],
@@ -81,11 +83,40 @@ const AUDIT = [
 ];
 
 // Ads in each weekly Pack; the number is the position of the winning (yellow) bar.
+function FlowArrow({ up = false }: { up?: boolean }) {
+  return (
+    <svg className="flow" aria-hidden="true" width="16" height="28" viewBox="0 0 16 28" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d={up ? "M8 28V2M2 8l6-6 6 6" : "M8 0v26M2 20l6 6 6-6"} />
+    </svg>
+  );
+}
+
 const PACKS = [
   { ads: 3, win: 1 },
   { ads: 5, win: 3 },
   { ads: 2, win: 0 },
   { ads: 4, win: 2 },
+];
+
+const SERVICES: { title: string; text: string; icon: string; items: string[] }[] = [
+  {
+    title: "Attract",
+    text: "Reach families who don't know your school yet, with a message that fits their reason for switching.",
+    icon: "M3 11v2a1 1 0 0 0 1 1h3l9 5V5L7 10H4a1 1 0 0 0-1 1zM20 9a4 4 0 0 1 0 6",
+    items: ["Meta Ads", "Google Ads", "Social Media", "Search Visibility · SEO + AEO"],
+  },
+  {
+    title: "Convert",
+    text: "Turn clicks into booked consultations. We fix pages, forms and tracking before we scale spend.",
+    icon: "M3 4h18l-7 8.500V19l-4 2v-8.500z",
+    items: ["Website Design & Development", "Landing Pages", "Conversion Rate Optimization", "Tracking & Attribution"],
+  },
+  {
+    title: "Compound",
+    text: "Every month builds on the last. Your admissions team's feedback decides what we scale.",
+    icon: "M3 17l6-6 4 4 8-8M15 7h6v6",
+    items: ["Weekly Lead-Quality Review", "Creative Strategy & Testing", "Retargeting", "Live Reporting"],
+  },
 ];
 
 const STEPS = [
@@ -150,7 +181,7 @@ export default function OnlineSchoolsLanding() {
           <div className="wrap hero-grid">
             <div className="hero-text">
               <p className="hero-for">For US private online schools</p>
-              <h1>12,000 to <span className="grad">15,000+ students</span> in one year. Is your online school next?</h1>
+              <h1>12,000 to <span className="grad">15,000+ students</span> in one year. <span className="ask">Is your online school next?</span></h1>
               <p className="hero-lead">That's International Schooling, an accredited American online school. We run its ads. Now we're helping <b>private online schools in the US</b> reach new families on Facebook, Instagram and Google.</p>
               <div className="hero-cta">
                 <BookButton />
@@ -212,7 +243,7 @@ export default function OnlineSchoolsLanding() {
           <div className="wrap changed">
             <div className="changed-head">
               <h2>"Parents interested in online school" <span className="grad">isn't an audience</span></h2>
-              <p className="lead">A tennis family in Florida, a child being bullied in Texas and a teenager in Brazil can all choose the same school. They just need to hear a different reason.</p>
+              <p className="lead">A <mark>tennis family</mark> in Florida, a <mark>child being bullied</mark> in Texas and a <mark>teenager</mark> in Brazil can all choose the same school. They just need to hear a different reason.</p>
             </div>
             <div className="changed-list">
               {CHANGES.map((c) => (
@@ -254,7 +285,7 @@ export default function OnlineSchoolsLanding() {
           <div className="wrap">
             <div className="head-row">
               <h2>Education is what we know best</h2>
-              <p className="lead">International Schooling isn't our only education client. These four are in India, with amounts converted to US dollars.</p>
+              <p className="lead">International Schooling isn't our only education client. These four are in India.</p>
             </div>
             <CaseStudies />
           </div>
@@ -262,15 +293,31 @@ export default function OnlineSchoolsLanding() {
 
         <section className="band peach">
           <div className="wrap">
-            <h2 className="center">What clients tell us on WhatsApp</h2>
-            <div className="chats">
-              {CHATS.map((c) => (
-                <figure key={c.src}>
-                  <img src={`${IMG}/${c.src}.webp`} alt={c.alt} width={c.width} height={c.height} loading="lazy" decoding="async" />
-                  <figcaption><b>{c.name}</b>{c.rest}</figcaption>
-                </figure>
+            <div className="head-row">
+              <h2>What clients say about us</h2>
+              <h3>Straight from Ads Manager and client chats</h3>
+              <p>Screenshots from client accounts and chats. Cropped for privacy. Every number is exactly as the platform shows it.</p>
+            </div>
+            <div className="wins">
+              {WINS.map((col, i) => (
+                <div key={i}>
+                  {col.map((w) => (
+                    <figure key={w.src} className="shot-card">
+                      <img src={`${IMG}/${w.src}.webp`} alt={w.alt} width={w.width} height={w.height} loading="lazy" decoding="async" />
+                      <WinCaption {...w} />
+                    </figure>
+                  ))}
+                </div>
               ))}
             </div>
+            {WIDE_WINS.map((w) => (
+              <figure key={w.src} className="shot-card wide">
+                <div className="scroller" tabIndex={0} role="region" aria-label={`${w.who} screenshot`}>
+                  <img src={`${IMG}/${w.src}.webp`} alt={w.alt} width={w.width} height={w.height} loading="lazy" decoding="async" />
+                </div>
+                <WinCaption {...w} />
+              </figure>
+            ))}
           </div>
         </section>
 
@@ -311,6 +358,28 @@ export default function OnlineSchoolsLanding() {
           </div>
         </section>
 
+        <section id="services" className="band white">
+          <div className="wrap">
+            <div className="head-row wide">
+              <p className="kind">What we do</p>
+              <h2>Everything it takes to fill your online school. <span className="grad">All run by one team.</span></h2>
+              <p className="lead">Your ads, your pages and your admissions follow-up all affect enrollment. We work on them together, so more of the families you pay to reach become students.</p>
+            </div>
+            <div className="services">
+              {SERVICES.map((v) => (
+                <div key={v.title}>
+                  <svg className="svc-icon" aria-hidden="true" width="52" height="52" viewBox="-6 -6 36 36" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={v.icon} /></svg>
+                  <h3>{v.title}</h3>
+                  <p>{v.text}</p>
+                  <ul>
+                    {v.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="flywheel" className="band dark">
           <div className="wrap">
             <div className="head-row">
@@ -330,24 +399,26 @@ export default function OnlineSchoolsLanding() {
               <div className="camp1">
                 <p className="camp-t">Campaign 1: new families</p>
                 <p>A new Pack each week. Yellow bars are winning ads.</p>
-                <div className="camp1-flow">
-                  <div className="packs">
-                    {PACKS.map((p, i) => (
-                      <div key={i} className="pack">
-                        <span>Pack {i + 1}</span>
-                        <div aria-hidden="true">
-                          {Array.from({ length: p.ads }, (_, j) => <i key={j} data-win={j === p.win} />)}
-                        </div>
+                <div className="packs">
+                  {PACKS.map((p, i) => (
+                    <div key={i} className="pack">
+                      <FlowArrow />
+                      <span>Pack {i + 1}</span>
+                      <FlowArrow />
+                      <div aria-hidden="true">
+                        {Array.from({ length: p.ads }, (_, j) => <i key={j} data-win={j === p.win} />)}
                       </div>
-                    ))}
-                  </div>
-                  <svg className="arrow" aria-hidden="true" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="#FFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12h35M28 3l9 9-9 9" /></svg>
-                  <p className="win">Winning ads get more of the budget</p>
+                      <FlowArrow />
+                    </div>
+                  ))}
                 </div>
+                <p className="win">Winning ads get more of the budget</p>
               </div>
               <div className="camp2">
                 <p className="camp-t">Campaign 2: warm families</p>
+                <FlowArrow up />
                 <p className="chip">Families who already know your school</p>
+                <FlowArrow up />
                 <p className="chip">Messages made just for them</p>
               </div>
               <figcaption>
@@ -383,7 +454,7 @@ export default function OnlineSchoolsLanding() {
                 <img src={`${IMG}/mausam-arora.webp`} alt="Mausam Arora" width={600} height={600} loading="lazy" decoding="async" />
                 <div>
                   <h3>Mausam Arora</h3>
-                  <p className="role">Co-founder, funnels and go-to-market</p>
+                  <p className="role">Co-founder, Growth Strategist</p>
                   <p>12+ years building education businesses, from publishing and curriculum to co-founding an alternative school &amp; working with mainstream schools. He has sat on your side of the table.</p>
                   <a className="textlink" href="https://www.linkedin.com/in/mausamarora/">Mausam on LinkedIn</a>
                 </div>
@@ -392,7 +463,7 @@ export default function OnlineSchoolsLanding() {
                 <img src={`${IMG}/kunal-mandal.webp`} alt="Kunal Mandal" width={600} height={600} loading="lazy" decoding="async" />
                 <div>
                   <h3>Kunal Mandal</h3>
-                  <p className="role">Co-founder, Meta strategy</p>
+                  <p className="role">Co-founder, Meta Strategy</p>
                   <p>Has managed $3.2M+ in ad spend across 30+ brands, and runs full-funnel systems across Meta and Google.</p>
                   <a className="textlink" href="https://www.linkedin.com/in/kunal-meta-ads/">Kunal on LinkedIn</a>
                 </div>
@@ -464,7 +535,6 @@ export default function OnlineSchoolsLanding() {
             <p className="lead">Bring your website, and your ad account if you have one. We'll show you what we'd fix first, and tell you if we're not the right fit.</p>
             <BookButton className="large" />
             <p>3 US onboarding spots in January. We reply within 24 hours.</p>
-            <p>Prefer to call? <a className="tel" href="tel:+12368779035">+1 236 877 9035</a></p>
           </div>
         </section>
       </main>
@@ -473,15 +543,37 @@ export default function OnlineSchoolsLanding() {
         <div className="wrap">
           <div className="ft-top">
             <img src={`${IMG}/logo-acquirely-white.webp`} alt="Acquirely, the science behind scale" width={480} height={156} loading="lazy" decoding="async" />
-            <p>Vancouver, Canada and New Delhi, India</p>
+            <div className="ft-contact">
+              <a href="mailto:team@acquirely.in">team@acquirely.in</a>
+              <a href="mailto:acquirely.contact@gmail.com">acquirely.contact@gmail.com</a>
+            </div>
+          </div>
+          <div className="cities">
+            <svg className="arc" aria-hidden="true" viewBox="0 0 1000 120" fill="none">
+              <defs>
+                <linearGradient id="os-arc" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="750" y2="0"><stop stopColor="#818CF8" /><stop offset="1" stopColor="#F97316" /></linearGradient>
+              </defs>
+              <path d="M250 104Q500-68 750 104" stroke="url(#os-arc)" strokeWidth="2.5" strokeDasharray="2 9" strokeLinecap="round" />
+              <circle cx="250" cy="104" r="14" fill="#818CF8" fillOpacity=".25" /><circle cx="250" cy="104" r="6" fill="#818CF8" />
+              <circle cx="750" cy="104" r="14" fill="#F97316" fillOpacity=".25" /><circle cx="750" cy="104" r="6" fill="#F97316" />
+            </svg>
+            <p>
+              <span className="city"><b>Vancouver,</b> Canada</span>{" "}
+              <span className="and">and</span>{" "}
+              <span className="city"><b>New Delhi,</b> India</span>
+            </p>
+          </div>
+          <div className="ft-notes">
+            <p>Results come from individual client accounts and are not a promise of what you'll get. Yours will depend on your school, tuition, budget and market.</p>
+            <p>This site is not part of the Meta or Facebook website and is not endorsed by Meta Platforms, Inc. Meta and Facebook are trademarks of Meta Platforms, Inc.</p>
+          </div>
+          <div className="ft-end">
+            <p>© 2027 Acquirely. All rights reserved.</p>
             <div>
               <a href="/privacy-policy">Privacy policy</a>
               <a href="/term-and-services">Terms</a>
             </div>
           </div>
-          <p>Results come from individual client accounts and are not a promise of what you'll get. Yours will depend on your school, tuition, budget and market.</p>
-          <p>This site is not part of the Meta or Facebook website and is not endorsed by Meta Platforms, Inc. Meta and Facebook are trademarks of Meta Platforms, Inc.</p>
-          <p>© 2027 Acquirely. All rights reserved.</p>
         </div>
       </footer>
 

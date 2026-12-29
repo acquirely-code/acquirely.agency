@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { AGASTYA, AGASTYA_LEADS, IP_STUDY, RSA, type Block, type ChartData, type Full, type Img } from "./caseFull";
 import { BOOKING_URL, IMG } from "./shared";
 
 function Bars({ title, rows }: { title: string; rows: [string, string, number][] }) {
@@ -19,22 +20,45 @@ function Bars({ title, rows }: { title: string; rows: [string, string, number][]
   );
 }
 
+function Chart({ title, bars, peak, note }: ChartData) {
+  const max = Math.max(...bars.map(([, n]) => n));
+  return (
+    <figure className="chart">
+      <p>{title}</p>
+      <div className="chart-cols" data-few={bars.length < 6}>
+        {bars.map(([label, n], i) => (
+          <div key={label} data-peak={i === peak}>
+            <b>{n.toLocaleString("en-US")}</b>
+            <i aria-hidden="true" style={{ height: `${(n / max) * 170}px` }} />
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+      {note && <figcaption>{note}</figcaption>}
+    </figure>
+  );
+}
+
+// The rest of a shorter story, also opened with "Read more".
+type Rest = { lead: string; before: string[]; turn: string; after: string[] };
+
 type Case = {
   tab: [string, string];
   kind: string;
   title: string;
   stat: [string, string];
   visual: ReactNode;
-  facts: [string, string, string];
-  story: string;
-  shot?: { src: string; alt: string; width: number; height: number; caption: string };
+  story: string[];
+  // What "Read more" opens: the client PDF, or the rest of the story.
+  full?: Full;
+  rest?: Rest;
 };
 
 const CASES: Case[] = [
   {
     tab: ["5x qualified leads", "RSA, pilot training"],
-    kind: "High-ticket training",
-    title: "Same cost per lead. Five times more leads worth calling.",
+    kind: "Right Source Aviation · Pilot training academy",
+    title: "From 10% to 50% qualified leads. 80% lower cost per qualified lead.",
     stat: ["5x", "more sales-qualified leads at the same spend"],
     visual: (
       <>
@@ -42,19 +66,18 @@ const CASES: Case[] = [
         <Bars title="Cost per qualified lead (lower is better)" rows={[["Before", "$16", 100], ["After", "$3.20", 20]]} />
       </>
     ),
-    facts: [
-      "RSA (Right Source Aviation), a pilot training academy",
-      "1 in 10 leads qualified, at $16 per qualified lead",
-      "1 in 2 leads qualified, at $3.20 per qualified lead",
+    story: [
+      "For a pilot training academy offering programs worth $38,000–$65,000, only 1 in 10 inquiries qualified. Many applicants couldn't afford the training or were years away from starting.",
+      "We rebuilt the targeting, introduced screening criteria and tailored the ad messaging to applicants at different stages.",
+      "The result? 1 in 2 inquiries qualified, while the cost per inquiry remained stable.",
     ],
-    story:
-      "Pilot training costs $38K to $65K, and most leads were students who couldn't fund it. The sales team was flooded with calls that went nowhere. We rebuilt the targeting around who could actually enroll, using income-screened audiences and leaving out students in grades 9 and 10. Cost per lead stayed around $1.60, but the share of leads the team could work went from 10% to 50%.",
+    full: RSA,
   },
   {
-    tab: ["150+ paid seats", "Propel Curriculum"],
-    kind: "Paid conference for school leaders",
-    title: "150+ principals paid $215 each to attend a conference",
-    stat: ["150+", "principals paid to attend, in 2 months"],
+    tab: ["125+ paid to come", "Propel Curriculum"],
+    kind: "Propel Curriculum",
+    title: "They asked for leads. We suggested a paid conference.",
+    stat: ["125+", "paid to come. We promised 100."],
     visual: (
       <a className="video" href="https://www.youtube.com/watch?v=5zMJaC-6vKU">
         <img
@@ -74,68 +97,153 @@ const CASES: Case[] = [
         </span>
       </a>
     ),
-    facts: [
-      "Propel Curriculum, a project-based learning company with fewer than 10 full-time staff",
-      "No sales force, and a goal of 100 paid seats in 60 days",
-      "150+ registrations. $247K+ revenue on $3.2K of ad spend",
+    story: [
+      "In 2024, Propel Curriculum came to us for leads. They were a team of seven in Delhi doing deep work in project-based learning, but only a handful of local schools used their curriculum. They wanted to expand beyond Delhi.",
+      "We asked who would follow up with the leads.",
+      "They didn't have a sales team.",
+      "So we suggested something else. Bring school principals to Delhi and let them experience the work for themselves.",
     ],
-    story:
-      "Instead of hiring salespeople, we proposed that Propel host Immersion, a 3-day residential conference in Delhi for school leaders. Principals are among the hardest audiences to reach on Meta, and asking them to pay is harder still. We tested new angles every week and scaled the winners. The result was 150+ paid seats at about $22 each, then $215K+ in curriculum orders. City Montessori School, Lucknow, the world's largest school, adopted the program.",
+    rest: {
+      lead: "Then came the crazy part.",
+      before: [
+        "In India, publishers usually sponsor these conferences. We told Propel to charge for theirs. And we committed to bringing 100 school leaders.",
+        "Vishnu, the founder, said yes.",
+        "For two months, our ads made the case for project-based learning and why a principal should be in that room.",
+      ],
+      turn: "We promised 100. More than 125 paid to come.",
+      after: [
+        "One of the schools that went on to adopt their curriculum was City Montessori School in Lucknow, the world's largest by enrollment.",
+        "The conference went on to generate over ₹2 crore in business in the first year alone.",
+      ],
+    },
   },
   {
-    tab: ["323 school leads", "IP Study, school books"],
-    kind: "School books publisher",
-    title: "Schools raised their hands before a rep ever visited",
-    stat: ["323", "school leads in 30 days, at about $1.66 each"],
+    tab: ["878 school inquiries", "IP Study Hub"],
+    kind: "IP Study Hub · K–8 educational publisher",
+    title: "10,000 school visits a year. Who actually saw the books?",
+    stat: ["878", "school inquiries in under 12 weeks"],
     visual: (
       <div className="swap">
         <p><b>Before:</b> reps visited schools cold.</p>
         <p><b>After:</b> reps visit schools that asked to meet.</p>
       </div>
     ),
-    facts: [
-      "IP Study, a school books publisher with a field sales force of 100+",
-      "10,000 cold school visits a year, most of them wasted",
-      "323 school leads in 30 days. About 40% lower cost per school won (projected)",
+    story: [
+      "With over 100 sales representatives, IP Study Hub was visiting thousands of schools every year. Yet most book samples never reached a decision-maker.",
+      "We changed the order of things. Schools discovered the books online, experienced a product demo and scheduled a meeting before a representative visited.",
+      "878 school inquiries in under 12 weeks. Five schools in the UAE also entered advanced curriculum adoption discussions.",
     ],
-    story:
-      "Most book samples never reached a decision-maker, while the company kept paying for travel, hotels and samples. We flipped the model. Meta ads find interested schools first, a product expert gives the demo, and reps visit only for scheduled meetings with principals and department heads. The projection for this year is 30% higher conversion and about 40% lower cost per school won.",
-    shot: {
-      src: "ads-manager-ip-study",
-      alt: "Meta Ads Manager: 323 website leads at 154.56 rupees per lead",
-      width: 1305,
-      height: 154,
-      caption: "Meta Ads Manager, September 23 to October 22, 2026. ₹154.56 is about $1.66.",
-    },
+    full: IP_STUDY,
   },
   {
     tab: ["84 paid leaders", "Agastya Foundation"],
-    kind: "Paid event for a nonprofit",
-    title: "School leaders paid up to $215 to travel to a remote campus",
+    kind: "Agastya International Foundation · Education nonprofit",
+    title: "A remote campus. A premium ticket. 84 school leaders in one room.",
     stat: ["84", "school leaders paid to attend"],
-    visual: <Bars title="Cost per lead (lower is better)" rows={[["Before", "$8.63 to $9.71", 100], ["After", "$0.87", 9]]} />,
-    facts: [
-      "Agastya International Foundation, one of India's leading education nonprofits, reaching 40M+ children",
-      "A cold ad account, a remote venue and a 100-seat target",
-      "84 paid principals, owners and education leaders from across India",
+    visual: <Chart {...AGASTYA_LEADS} />,
+    story: [
+      "Agastya had reached over 40 million children but wanted greater visibility among private schools.",
+      "Together, we conceptualized the Education Leaders Conclave 2026. The challenge was convincing school leaders to pay up to $215, travel to a remote campus and spend three days away from school.",
+      "Starting with an ad account with almost no history, we generated 1,542 leads and brought together 84 school leaders from across India.",
     ],
-    story:
-      "Agastya's Education Leaders Conclave ran December 10 to 12, 2026 at its campus in Kuppam. That meant a premium ticket, a trip most attendees had never made, and an ad account with almost no history. We built on what worked for Propel and tested new angles every week. The first $2,150 of ad spend brought 40+ paid leaders, six weeks before the event. In the end, 84 paid leaders attended.",
-    shot: {
-      src: "ads-manager-agastya",
-      alt: "Meta Ads Manager: 729 leads at 80.50 rupees, against 803 and 903 rupees in earlier campaigns",
-      width: 1145,
-      height: 230,
-      caption: "Meta Ads Manager, September 23 to October 22, 2026. 729 leads at ₹80.50, about $0.87 each.",
-    },
+    full: AGASTYA,
   },
 ];
 
-const FACT_LABELS = ["Client", "Starting point", "Result"];
+function Picture({ src, alt, width, height }: Img) {
+  return <img src={`${IMG}/${src}.webp`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />;
+}
+
+function FullBlock({ block }: { block: Block }) {
+  switch (block.type) {
+    case "text":
+      return (
+        <div className="full-text">
+          {block.items.map(([h, ps]) => (
+            <section key={h}>
+              <h4>{h}</h4>
+              {ps.map((p) => <p key={p}>{p}</p>)}
+            </section>
+          ))}
+        </div>
+      );
+    case "chart":
+      return <Chart {...block.chart} />;
+    case "callout":
+      return (
+        <section className="full-ask">
+          <h4>{block.title}</h4>
+          {block.text && <p>{block.text}</p>}
+        </section>
+      );
+    case "shots":
+      return (
+        <div className="full-shots">
+          {block.heading && <h4>{block.heading}</h4>}
+          {block.intro && <p>{block.intro}</p>}
+          {block.shots.map((s) => (
+            <figure key={s.src}>
+              <figcaption><b>{s.title}</b> {s.caption}</figcaption>
+              <div className="scroller" tabIndex={0} role="group" aria-label={`Meta Ads Manager screenshot, ${s.title} ${s.caption}`}>
+                <Picture {...s} />
+              </div>
+            </figure>
+          ))}
+          {block.note && <p className="small">{block.note}</p>}
+        </div>
+      );
+    case "photos":
+      return (
+        <div className="full-shots">
+          {block.heading && <h4>{block.heading}</h4>}
+          {block.intro && <p>{block.intro}</p>}
+          <div className="photos" data-columns={block.columns}>
+            {block.photos.map((p) => (
+              <figure key={p.src}>
+                <Picture {...p} />
+                {p.caption && <figcaption>{p.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+          {block.note && <p className="small">{block.note}</p>}
+        </div>
+      );
+  }
+}
+
+function FullCase({ full }: { full: Full }) {
+  return (
+    <>
+      {full.title && <h3>{full.title}</h3>}
+      <div className="full-stats" data-four={full.stats.length === 4}>
+        {full.stats.map(([n, label]) => (
+          <div key={label}><b>{n}</b>{label}</div>
+        ))}
+      </div>
+      {full.blocks.map((b, i) => <FullBlock key={i} block={b} />)}
+    </>
+  );
+}
+
+function RestOfStory({ rest }: { rest: Rest }) {
+  return (
+    <div className="rest">
+      <section>
+        <h3>{rest.lead}</h3>
+        {rest.before.map((p) => <p key={p}>{p}</p>)}
+      </section>
+      <section className="rest-turn">
+        <h3>{rest.turn}</h3>
+        {rest.after.map((p) => <p key={p}>{p}</p>)}
+      </section>
+    </div>
+  );
+}
 
 // One case is open at a time. With JavaScript off, the CSS shows all four.
 export default function CaseStudies() {
   const [active, setActive] = useState(0);
+  const [more, setMore] = useState<number | null>(null);
   return (
     <div className="cases">
       <div className="case-tabs">
@@ -159,24 +267,21 @@ export default function CaseStudies() {
             <div className="case-body">
               <p className="kind">{c.kind}</p>
               <h3>{c.title}</h3>
-              <dl>
-                {c.facts.map((f, j) => (
-                  <div key={FACT_LABELS[j]}>
-                    <dt>{FACT_LABELS[j]}</dt>
-                    <dd>{f}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p>{c.story}</p>
-              <p><a className="textlink" href={BOOKING_URL}>Book your free audit</a></p>
+              {c.story.map((p) => <p key={p}>{p}</p>)}
+              <div className="case-links">
+                {(c.full || c.rest) && (
+                  <button type="button" className="more-btn" aria-expanded={more === i} aria-controls={`case-full-${i}`} onClick={() => setMore(more === i ? null : i)}>
+                    {more === i ? "Read less" : "Read more"}
+                  </button>
+                )}
+                <a className="textlink" href={BOOKING_URL}>Book your free audit</a>
+              </div>
             </div>
-            {c.shot && (
-              <figure className="case-shot">
-                <div className="scroller" tabIndex={0} role="group" aria-label="Meta Ads Manager screenshot">
-                  <img src={`${IMG}/${c.shot.src}.webp`} alt={c.shot.alt} width={c.shot.width} height={c.shot.height} loading="lazy" decoding="async" />
-                </div>
-                <figcaption>{c.shot.caption}</figcaption>
-              </figure>
+            {(c.full || c.rest) && (
+              <div id={`case-full-${i}`} className="case-full" data-open={more === i}>
+                {c.full && <FullCase full={c.full} />}
+                {c.rest && <RestOfStory rest={c.rest} />}
+              </div>
             )}
           </article>
         ))}

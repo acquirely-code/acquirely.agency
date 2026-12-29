@@ -24,7 +24,7 @@ export function siteNav(home: boolean, toggle = home, bookAttrs = `href="${BOOK}
   <div class="nav-in">
     <a class="logo" href="/" aria-label="Acquirely home"><img src="${IMG}/01-acquirely-the-science-behind-scale.png" alt="Acquirely — The Science Behind Scale"></a>
     <nav class="nav-links" aria-label="${home ? "Page sections" : "Main"}">
-      <a href="${s}results">Case Studies</a>
+      <a href="${home ? "#results" : "/#cases"}">Case Studies</a>
       <a href="/creatives">Portfolio</a>
       <details class="hm-dd">
         <summary><span class="hm-dd-lbl">Services ${CHEVRON}</span>${BURGER}</summary>
@@ -32,9 +32,9 @@ export function siteNav(home: boolean, toggle = home, bookAttrs = `href="${BOOK}
           <p class="hm-dd-h">Services</p>
           ${navItem("/ecommerce", false, '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>', "D2C &amp; Ecommerce", "Revenue and ROAS on Meta and Google")}
           ${navItem("/lead-gen", true, '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11h5"/><path d="M18.5 8.5v5"/>', "Lead Generation", "Qualified leads, not form fills")}
-          <a class="hm-dd-all" href="${s}services">See everything we do →</a>
+          ${home ? `<a class="hm-dd-all" href="#services">See everything we do →</a>` : ""}
           <div class="hm-dd-mob">
-            <a href="${s}results">Case Studies</a>
+            <a href="${home ? "#results" : "/#cases"}">Case Studies</a>
             <a href="/creatives">Portfolio</a>
             <a href="${s}faq">FAQ</a>
           </div>
@@ -51,7 +51,7 @@ export function siteNav(home: boolean, toggle = home, bookAttrs = `href="${BOOK}
           <p class="hm-dd-h">Calculators</p>
           ${navItem(`/ecommerce-calculator`, false, '<path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/>', "Ecommerce Calculator", "Profit, ROAS and break-even for dropshipping")}
           ${navItem(`/roi-calculator`, true, '<circle cx="12" cy="12" r="9"/><path d="M16 8h-5a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H8"/><path d="M12 6v2m0 8v2"/>', "ROI Calculator", "Lead generation costs, profit and ROI")}
-          <a class="hm-dd-all" href="${s}tools">See all tools ${home ? "↓" : "→"}</a>
+          ${home ? `<a class="hm-dd-all" href="#tools">See all tools ↓</a>` : ""}
         </div>
       </details>
       <a href="${s}faq">FAQ</a>

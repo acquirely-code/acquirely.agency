@@ -37,7 +37,7 @@ export default function Page() {
             <ul>
               <li><a href="#calculator">Calculator</a></li>
               <li><a href="/">Home</a></li>
-              <li><a href="/#results">Case Studies</a></li>
+              <li><a href="/#cases">Case Studies</a></li>
             </ul>
           </nav>
           <ThemeToggle />
