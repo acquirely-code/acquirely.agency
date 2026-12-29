@@ -517,7 +517,7 @@ export default function OnlineSchoolsLanding() {
           <div className="ft-top">
             <img src={`${IMG}/logo-acquirely-white.webp`} alt="Acquirely, the science behind scale" width={480} height={156} loading="lazy" decoding="async" />
             <div className="ft-contact">
-              <a href="mailto:team@acquirely.in">team@acquirely.in</a>
+              <a href="mailto:team@acquirely.agency">team@acquirely.agency</a>
             </div>
           </div>
           <div className="cities">

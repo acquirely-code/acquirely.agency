@@ -55,7 +55,7 @@ export default function LeadThankYouPage() {
 
       <footer className="ty-foot">
         <div className="wrap">
-          <p>Need to change something? Email <a href="mailto:team@acquirely.in">team@acquirely.in</a></p>
+          <p>Need to change something? Email <a href="mailto:team@acquirely.agency">team@acquirely.agency</a></p>
           <p className="small"><a href="/privacy-policy">Privacy policy</a></p>
         </div>
       </footer>

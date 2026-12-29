@@ -179,10 +179,10 @@ function PrivacyAndTermsPage() {
                 <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-medium">
                   <Mail className="w-5 h-5" />
                   <a 
-                    href="mailto:hello@acquirely.in" 
+                    href="mailto:team@acquirely.agency" 
                     className="hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-200 underline decoration-2 underline-offset-4"
                   >
-                    hello@acquirely.in
+                    team@acquirely.agency
                   </a>
                 </div>
               </div>
