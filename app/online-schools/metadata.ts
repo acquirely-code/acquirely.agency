@@ -14,6 +14,7 @@ export const onlineSchoolsMetadata: Metadata = {
     url: "/",
     title,
     description,
-    images: [{ url: "/opengraph-image.png", alt: "Acquirely" }],
+    // Bump ?v= when the image changes, so link previews do not reuse the cached one.
+    images: [{ url: "/opengraph-image.png?v=2", width: 1200, height: 630, alt: "12,000 to 15,000+ students in one year. Enrollment ads for private online schools, by Acquirely." }],
   },
 };
