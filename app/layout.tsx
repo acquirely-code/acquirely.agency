@@ -40,7 +40,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body className="min-h-screen bg-[#f7f9fc] text-slate-950 antialiased">
-        <GoogleTagManager gtmId="GTM-WJVQR59V" />
+        <GoogleTagManager gtmId="GTM-583WLWXR" />
         
         <Script
           id="meta-pixel"
